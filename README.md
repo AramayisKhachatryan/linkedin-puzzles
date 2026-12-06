@@ -1,6 +1,11 @@
 # LinkedIn Puzzles
 
-An archive of the daily LinkedIn puzzles (**Queens, Tango, Zip, Patches**), and later an app for playing and training on them.
+An archive of the daily LinkedIn puzzles (**Queens, Tango, Zip, Patches**) and an app for playing and training on them.
+
+## 🎮 [Play: Puzzle Trainer](https://aramayiskhachatryan.github.io/linkedin-puzzles/)
+
+On iPhone: open the link in Safari → Share → **Add to Home Screen** to use it like an app (works offline too).
+Tango is playable now: every archived puzzle, training by weekday level, and your statistics.
 
 ## 📚 Puzzle archives (PDF)
 
@@ -24,6 +29,16 @@ New puzzles are added every day by a scheduled task (see [Daily updates](#daily-
 | [`docs/PUZZLE_FORMAT.md`](docs/PUZZLE_FORMAT.md) | How each puzzle is encoded (coordinates and macros) |
 | [`scripts/add_puzzle.py`](scripts/add_puzzle.py) | Adds a puzzle, keeps the layout, title page and the table above in sync |
 | [`scripts/build_pdfs.sh`](scripts/build_pdfs.sh) | Rebuilds the PDFs from `tex/` |
+| [`scripts/tex_to_json.py`](scripts/tex_to_json.py) | Converts the archives to JSON for the app |
+| [`app/`](app/) | The web app (TypeScript + Vite), deployed to GitHub Pages on every push to `main` |
+
+## Developing the app
+
+```bash
+cd app && npm install && npm run dev
+```
+
+`npm test` checks that every archived Tango puzzle has exactly one solution and that hints are correct.
 
 ## Building the PDFs
 
