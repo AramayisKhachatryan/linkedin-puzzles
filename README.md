@@ -5,7 +5,8 @@ An archive of the daily LinkedIn puzzles (**Queens, Tango, Zip, Patches**) and a
 ## 🎮 [Play: Puzzle Trainer](https://aramayiskhachatryan.github.io/linkedin-puzzles/)
 
 On iPhone: open the link in Safari → Share → **Add to Home Screen** to use it like an app (works offline too).
-Tango is playable now: every archived puzzle, training by weekday level, and your statistics.
+Tango is playable now: every archived puzzle, unlimited generated puzzles matched to each weekday's difficulty, training by weekday, and your statistics.
+How difficulty is measured: [docs/TANGO_DIFFICULTY.md](docs/TANGO_DIFFICULTY.md).
 
 ## 📚 Puzzle archives (PDF)
 

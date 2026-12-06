@@ -31,18 +31,19 @@ function okAt(ctx: Ctx, g: Cell[], i: number): boolean {
   return true;
 }
 
-export interface SolveResult { count: number; solution: Cell[] | null }
+export interface SolveResult { count: number; solution: Cell[] | null; solutions: Cell[][] }
 
 export function solve(p: TangoPuzzle, limit = 2, start?: Cell[]): SolveResult {
   const ctx = context(p);
   const g = start ? start.slice() : initialGrid(p);
-  for (let i = 0; i < g.length; i++) if (g[i] && !okAt(ctx, g, i)) return { count: 0, solution: null };
-  let count = 0, solution: Cell[] | null = null;
+  for (let i = 0; i < g.length; i++) if (g[i] && !okAt(ctx, g, i)) return { count: 0, solution: null, solutions: [] };
+  let count = 0;
+  const solutions: Cell[][] = [];
   const empties = g.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
   const rec = (k: number): void => {
     if (count >= limit) return;
     if (k === empties.length) {
-      if (!solution) solution = g.slice();
+      solutions.push(g.slice());
       count++;
       return;
     }
@@ -54,5 +55,5 @@ export function solve(p: TangoPuzzle, limit = 2, start?: Cell[]): SolveResult {
     g[i] = 0;
   };
   rec(0);
-  return { count, solution };
+  return { count, solution: solutions[0] ?? null, solutions };
 }

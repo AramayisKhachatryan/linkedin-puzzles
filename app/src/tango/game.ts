@@ -12,6 +12,7 @@ export interface GameOptions {
   mode: string;
   next: () => void;      // open the next puzzle in this mode
   backHref: string;
+  difficulty?: string;   // shown after solving, e.g. "Difficulty 3.2: plays like a Thursday"
 }
 
 const ERROR_DELAY = 400; // ms before a rule break is shown, so quick taps through a sun don't flash red
@@ -209,6 +210,7 @@ export function mountGame(root: HTMLElement, p: TangoPuzzle, opt: GameOptions): 
       before === undefined ? "First solve of this puzzle" : ms < before ? `New best (was ${fmtTime(before)})` : `Your best: ${fmtTime(before)}`,
       `${WEEKDAYS[p.weekday]} average: ${fmtTime(avg)}`,
     ];
+    if (opt.difficulty) lines.push(opt.difficulty);
     if (hints) lines.push(`${hints} hint${hints > 1 ? "s" : ""} used`);
     setTimeout(() => {
       cover.replaceChildren(el("div", { class: "cover-card win" },

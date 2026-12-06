@@ -9,6 +9,7 @@ const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
+const puzzleLabel = (key: string) => (key.startsWith("g") ? "Generated" : `#${key.slice(1)}`);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
 export function renderStats(root: HTMLElement): () => void {
@@ -155,7 +156,7 @@ function trendChart(data: SolveRecord[]): HTMLElement {
     cross.style.display = "";
     const s = data[i];
     tip.show(x(i) * scale, y(Math.max(secs[i], avg[i])) * scale, [
-      [fmtSeconds(s.ms), `#${s.puzzle.slice(1)} · ${WD[s.weekday]}`, "dot-key s2"],
+      [fmtSeconds(s.ms), `${puzzleLabel(s.puzzle)} · ${WD[s.weekday]}`, "dot-key s2"],
       [fmtSeconds(avg[i] * 1000), "average of last 10", "line-key s1"],
     ]);
   };
@@ -200,7 +201,7 @@ function recentTable(data: SolveRecord[]): HTMLElement {
     const d = new Date(s.at);
     body.append(el("tr", {},
       el("td", {}, d.toLocaleDateString("en-US", { month: "short", day: "numeric" })),
-      el("td", {}, `#${s.puzzle.slice(1)}`),
+      el("td", {}, puzzleLabel(s.puzzle)),
       el("td", {}, WD[s.weekday]),
       el("td", { class: "num" }, fmtSeconds(s.ms)),
       el("td", { class: "num" }, s.hints ? String(s.hints) : ""),

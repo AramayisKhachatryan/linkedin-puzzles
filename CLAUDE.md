@@ -12,6 +12,7 @@ The repo archives the daily LinkedIn puzzles **Queens, Tango, Zip and Patches**.
   at build time (`app/public/data/` is generated, not committed). iPhone is the main device.
   Tango mechanics must match LinkedIn's (tap cycles empty → sun → moon, live rule-break stripes).
   Run `npm test` and `npm run build` in `app/` before pushing app changes.
+  Difficulty rating and the puzzle generator are described in `docs/TANGO_DIFFICULTY.md`.
 
 Every game has exactly one puzzle per day with consecutive numbers,
 so the puzzle for date D is `#(last number) + (D - last date in days)`.
