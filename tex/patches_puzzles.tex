@@ -1,0 +1,719 @@
+\documentclass{article}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage{indentfirst}
+
+\newcommand{\pany}[3]{%
+  \filldraw[fill=blue!10, draw=blue!60!black, thick] (#1+0.5,#2+0.5) circle (0.33);
+  \node[font=\bfseries\scriptsize] at (#1+0.5,#2+0.5) {#3};
+}
+\newcommand{\psquare}[3]{%
+  \filldraw[fill=teal!12, draw=teal!65!black, thick, rounded corners=1.5pt] (#1+0.18,#2+0.18) rectangle (#1+0.82,#2+0.82);
+  \node[font=\bfseries\scriptsize] at (#1+0.5,#2+0.5) {#3};
+}
+\newcommand{\pwide}[3]{%
+  \filldraw[fill=orange!15, draw=orange!75!black, thick, rounded corners=1.5pt] (#1+0.10,#2+0.25) rectangle (#1+0.90,#2+0.75);
+  \node[font=\bfseries\scriptsize] at (#1+0.5,#2+0.5) {#3};
+}
+\newcommand{\ptall}[3]{%
+  \filldraw[fill=purple!12, draw=purple!65!black, thick, rounded corners=1.5pt] (#1+0.23,#2+0.10) rectangle (#1+0.77,#2+0.90);
+  \node[font=\bfseries\scriptsize] at (#1+0.5,#2+0.5) {#3};
+}
+
+\newcommand{\patchespuzzle}[5]{%
+  \begin{minipage}[t]{6.4cm}
+    \centering
+    {\small\bfseries #1}\\[0.2em]
+    \begin{tikzpicture}[scale=#4, line cap=round]
+      \draw[black!45, thin] (0,0) grid (#2,#3);
+      \draw[very thick] (0,0) rectangle (#2,#3);
+      #5
+    \end{tikzpicture}
+  \end{minipage}%
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries LinkedIn Patches}\\[0.8em]
+{\Large Complete Puzzle Archive}\\[1.5em]
+{\large March 18, 2026 -- December 5, 2026 (263 Puzzles)}
+
+\vspace{2.5cm}
+
+\begin{tabular}{@{}cl@{}}
+  \multicolumn{2}{@{}l}{\textbf{Clue Legend:}}\\[0.6em]
+  \tikz[scale=0.65, baseline=0.18cm]{\pany{0}{0}{5}} & Any rectangle (size 5)\\[0.5em]
+  \tikz[scale=0.65, baseline=0.18cm]{\psquare{0}{0}{?}} & Square (any size)\\[0.5em]
+  \tikz[scale=0.65, baseline=0.18cm]{\pwide{0}{0}{4}} & Wider than tall (size 4)\\[0.5em]
+  \tikz[scale=0.65, baseline=0.18cm]{\ptall{0}{0}{3}} & Taller than wide (size 3)\\[0.5em]
+  \multicolumn{2}{@{}l}{\small \textit{? = unspecified size}}
+\end{tabular}
+
+\vfill
+
+{\normalsize Compiled from daily LinkedIn Patches puzzles (\#1--\#263)}
+
+\end{titlepage}
+
+\noindent
+\patchespuzzle{March 18, 2026 (\#1)}{5}{5}{1.2}{\pwide{2}{4}{5} \ptall{0}{2}{8} \ptall{2}{2}{2} \psquare{4}{2}{4} \pwide{2}{0}{6}}\hfill
+\patchespuzzle{March 19, 2026 (\#2)}{5}{5}{1.2}{\pwide{0}{4}{3} \pany{4}{4}{4} \pany{2}{2}{8} \pany{0}{0}{4} \ptall{4}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{March 20, 2026 (\#3)}{6}{6}{1}{\ptall{1}{5}{4} \psquare{4}{5}{4} \psquare{2}{4}{4} \pwide{5}{3}{?} \ptall{0}{2}{?} \pwide{3}{1}{4} \pwide{1}{0}{4} \psquare{4}{0}{4}}\hfill
+\patchespuzzle{March 21, 2026 (\#4)}{6}{6}{1}{\pany{0}{5}{5} \pany{4}{5}{9} \pany{1}{4}{5} \pany{2}{3}{3} \pany{3}{2}{3} \pany{4}{1}{3} \pany{1}{0}{5} \pany{5}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{March 22, 2026 (\#5)}{6}{6}{1}{\pany{0}{5}{4} \pany{4}{5}{6} \pany{1}{4}{8} \pany{2}{3}{4} \pany{3}{2}{4} \pany{4}{1}{6} \pany{1}{0}{2} \pany{5}{0}{2}}\hfill
+\patchespuzzle{March 23, 2026 (\#6)}{5}{5}{1.2}{\ptall{4}{4}{2} \pany{1}{3}{8} \pany{2}{2}{3} \pwide{3}{1}{6} \pany{0}{0}{6}}
+
+\newpage
+\noindent
+\patchespuzzle{March 24, 2026 (\#7)}{6}{6}{1}{\pany{0}{5}{2} \psquare{3}{5}{?} \psquare{4}{5}{?} \psquare{0}{4}{4} \pwide{2}{3}{2} \ptall{3}{2}{2} \ptall{5}{1}{6} \ptall{1}{0}{?} \ptall{2}{0}{?} \pany{5}{0}{3}}\hfill
+\patchespuzzle{March 25, 2026 (\#8)}{6}{6}{1}{\ptall{0}{5}{6} \pany{2}{5}{3} \ptall{4}{5}{5} \pany{2}{3}{6} \pany{3}{2}{4} \ptall{1}{0}{3} \pany{3}{0}{3} \ptall{5}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{March 26, 2026 (\#9)}{6}{6}{1}{\pwide{1}{5}{3} \pany{0}{4}{6} \pwide{4}{4}{6} \pwide{3}{3}{2} \pwide{2}{2}{5} \pwide{1}{1}{5} \pany{5}{1}{3} \pwide{4}{0}{6}}\hfill
+\patchespuzzle{March 27, 2026 (\#10)}{6}{6}{1}{\pany{3}{5}{8} \pany{4}{5}{?} \pany{1}{3}{?} \pany{2}{3}{4} \pany{3}{2}{3} \pany{4}{2}{?} \pany{1}{0}{6} \pany{2}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{March 28, 2026 (\#11)}{6}{6}{1}{\pwide{0}{5}{3} \ptall{5}{5}{5} \pany{3}{4}{5} \pwide{1}{3}{?} \ptall{4}{2}{?} \pany{2}{1}{2} \ptall{0}{0}{6} \pwide{5}{0}{4}}\hfill
+\patchespuzzle{March 29, 2026 (\#12)}{7}{7}{0.8571}{\pany{1}{6}{4} \pany{2}{6}{2} \pany{4}{5}{4} \pany{5}{5}{2} \pany{0}{4}{?} \pwide{1}{4}{6} \ptall{5}{2}{3} \pany{6}{2}{?} \pany{1}{1}{6} \pany{2}{1}{6} \pany{4}{0}{5} \pany{5}{0}{4}}
+
+\newpage
+\noindent
+\patchespuzzle{March 30, 2026 (\#13)}{6}{6}{1}{\pany{2}{5}{?} \pany{3}{4}{3} \pany{2}{3}{6} \pany{3}{2}{9} \pany{2}{1}{9} \pany{3}{0}{?}}\hfill
+\patchespuzzle{March 31, 2026 (\#14)}{6}{6}{1}{\pany{0}{5}{9} \pany{4}{5}{3} \pany{4}{3}{6} \psquare{1}{2}{4} \pwide{1}{0}{2} \pany{5}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 1, 2026 (\#15)}{6}{6}{1}{\pany{0}{5}{8} \pany{2}{5}{4} \pany{3}{5}{2} \pany{5}{5}{6} \pany{0}{0}{?} \psquare{2}{0}{?} \ptall{3}{0}{?} \pany{5}{0}{?}}\hfill
+\patchespuzzle{April 2, 2026 (\#16)}{6}{6}{1}{\pany{1}{5}{2} \pany{3}{5}{6} \pany{5}{4}{2} \pany{0}{3}{6} \ptall{2}{3}{2} \psquare{3}{2}{4} \pany{5}{2}{2} \pany{0}{1}{2} \pany{2}{0}{6} \pany{4}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 3, 2026 (\#17)}{6}{6}{1}{\pany{0}{5}{?} \pwide{3}{4}{3} \ptall{2}{3}{?} \pany{5}{3}{3} \pany{0}{2}{?} \pwide{3}{2}{3} \ptall{2}{1}{3} \pany{5}{0}{?}}\hfill
+\patchespuzzle{April 4, 2026 (\#18)}{8}{8}{0.75}{\pany{1}{7}{5} \pany{6}{7}{7} \pany{4}{6}{3} \pany{0}{5}{3} \pany{2}{5}{3} \pany{7}{5}{3} \pany{5}{4}{9} \pany{2}{3}{3} \pany{0}{2}{5} \pany{5}{2}{3} \pany{7}{2}{5} \pany{3}{1}{3} \pany{1}{0}{7} \pany{6}{0}{5}}
+
+\newpage
+\noindent
+\patchespuzzle{April 5, 2026 (\#19)}{8}{8}{0.75}{\pany{6}{7}{24} \pany{0}{5}{6} \psquare{1}{4}{4} \pwide{6}{3}{6} \pany{7}{2}{3} \pany{1}{0}{21}}\hfill
+\patchespuzzle{April 6, 2026 (\#20)}{6}{6}{1}{\psquare{1}{4}{4} \ptall{2}{4}{6} \ptall{3}{4}{4} \ptall{4}{4}{6} \pany{1}{2}{4} \pany{4}{2}{2} \pany{1}{1}{4} \pany{4}{1}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 7, 2026 (\#21)}{6}{6}{1}{\pany{0}{5}{2} \pany{5}{5}{4} \psquare{2}{3}{9} \pwide{5}{3}{2} \ptall{0}{2}{2} \pwide{3}{2}{3} \pany{0}{0}{8} \pany{5}{0}{6}}\hfill
+\patchespuzzle{April 8, 2026 (\#22)}{6}{6}{1}{\psquare{1}{5}{4} \psquare{4}{5}{4} \pany{3}{3}{4} \pany{5}{3}{3} \pany{0}{2}{6} \pany{2}{2}{2} \psquare{1}{0}{4} \psquare{4}{0}{9}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 9, 2026 (\#23)}{6}{6}{1}{\psquare{2}{5}{4} \pwide{4}{5}{?} \ptall{1}{4}{4} \psquare{5}{4}{?} \pwide{3}{3}{2} \pwide{2}{2}{4} \ptall{0}{1}{?} \psquare{4}{1}{4} \psquare{1}{0}{?} \ptall{3}{0}{2}}\hfill
+\patchespuzzle{April 10, 2026 (\#24)}{7}{7}{0.8571}{\pany{2}{6}{?} \pany{4}{6}{3} \pany{1}{4}{6} \pany{5}{4}{8} \pany{1}{2}{9} \pany{5}{2}{12} \pany{2}{0}{4} \pany{4}{0}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{April 11, 2026 (\#25)}{6}{6}{1}{\ptall{0}{5}{?} \pwide{2}{5}{?} \ptall{1}{4}{?} \psquare{0}{3}{?} \pany{5}{2}{12} \pany{4}{1}{6} \pany{3}{0}{4} \pany{5}{0}{2}}\hfill
+\patchespuzzle{April 12, 2026 (\#26)}{8}{8}{0.75}{\pwide{6}{7}{18} \ptall{0}{6}{14} \ptall{2}{4}{4} \pwide{4}{4}{4} \pany{3}{3}{3} \pany{5}{3}{9} \pany{7}{1}{4} \pany{1}{0}{8}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 13, 2026 (\#27)}{6}{6}{1}{\pwide{0}{5}{8} \pany{5}{5}{4} \pwide{0}{3}{2} \pwide{2}{3}{3} \psquare{3}{2}{9} \ptall{5}{2}{2} \pany{0}{0}{6} \ptall{5}{0}{2}}\hfill
+\patchespuzzle{April 14, 2026 (\#28)}{6}{6}{1}{\psquare{0}{5}{4} \ptall{5}{5}{4} \pany{2}{4}{5} \pany{4}{3}{8} \pany{1}{2}{?} \pany{3}{1}{3} \psquare{0}{0}{4} \pwide{5}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 15, 2026 (\#29)}{6}{6}{1}{\psquare{0}{5}{?} \psquare{5}{5}{9} \pany{2}{3}{3} \pany{3}{2}{9} \ptall{0}{0}{8} \ptall{5}{0}{?}}\hfill
+\patchespuzzle{April 16, 2026 (\#30)}{7}{7}{0.8571}{\pany{2}{6}{3} \pany{1}{5}{8} \psquare{5}{5}{9} \ptall{6}{4}{?} \pwide{0}{2}{?} \psquare{1}{1}{4} \pany{5}{1}{15} \pany{4}{0}{5}}
+
+\newpage
+\noindent
+\patchespuzzle{April 17, 2026 (\#31)}{6}{6}{1}{\pany{1}{5}{2} \pany{4}{5}{4} \ptall{0}{4}{2} \pwide{3}{4}{2} \pany{1}{3}{4} \pany{5}{3}{3} \pany{0}{2}{4} \pany{4}{2}{4} \ptall{2}{1}{2} \pwide{5}{1}{3} \pany{1}{0}{2} \pany{4}{0}{4}}\hfill
+\patchespuzzle{April 18, 2026 (\#32)}{6}{6}{1}{\pany{3}{5}{6} \pany{2}{4}{4} \pany{1}{3}{2} \ptall{5}{3}{3} \ptall{0}{2}{6} \pany{4}{2}{5} \pany{3}{1}{5} \pany{2}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 19, 2026 (\#33)}{7}{7}{0.8571}{\pany{1}{5}{12} \ptall{5}{5}{?} \ptall{4}{4}{?} \ptall{3}{3}{?} \ptall{2}{2}{?} \ptall{1}{1}{?} \pany{5}{1}{10}}\hfill
+\patchespuzzle{April 20, 2026 (\#34)}{6}{6}{1}{\ptall{2}{4}{4} \psquare{3}{4}{9} \ptall{1}{3}{6} \psquare{1}{2}{4} \pany{4}{2}{2} \pany{5}{2}{3} \pany{3}{1}{3} \pany{3}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 21, 2026 (\#35)}{6}{6}{1}{\pany{0}{5}{5} \pany{5}{5}{5} \pwide{2}{4}{?} \ptall{4}{3}{6} \psquare{1}{2}{9} \pwide{3}{1}{?} \pany{0}{0}{4} \pany{5}{0}{2}}\hfill
+\patchespuzzle{April 22, 2026 (\#36)}{6}{6}{1}{\ptall{0}{5}{2} \pwide{2}{5}{2} \ptall{3}{5}{2} \ptall{5}{5}{2} \pany{4}{3}{?} \pany{1}{2}{?} \pany{0}{0}{4} \pany{2}{0}{4} \pany{3}{0}{4} \pany{5}{0}{4}}
+
+\newpage
+\noindent
+\patchespuzzle{April 23, 2026 (\#37)}{6}{6}{1}{\psquare{0}{5}{4} \psquare{5}{5}{?} \psquare{0}{3}{4} \ptall{2}{3}{3} \ptall{3}{2}{?} \pwide{5}{2}{2} \psquare{0}{0}{?} \psquare{5}{0}{?}}\hfill
+\patchespuzzle{April 24, 2026 (\#38)}{7}{7}{0.8571}{\pany{1}{6}{18} \ptall{6}{4}{?} \psquare{0}{2}{?} \pany{5}{0}{12}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 25, 2026 (\#39)}{7}{7}{0.8571}{\pany{1}{5}{2} \pany{0}{4}{?} \psquare{2}{4}{?} \pany{5}{4}{?} \ptall{0}{3}{2} \pany{2}{3}{2} \pwide{4}{3}{?} \ptall{6}{3}{?} \pany{1}{2}{3} \pany{4}{2}{3} \pany{6}{2}{2} \pany{5}{1}{?}}\hfill
+\patchespuzzle{April 26, 2026 (\#40)}{8}{8}{0.75}{\ptall{0}{7}{?} \ptall{1}{6}{8} \psquare{3}{6}{?} \psquare{5}{5}{16} \ptall{2}{2}{10} \ptall{4}{1}{?} \psquare{6}{1}{9} \pwide{7}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{April 27, 2026 (\#41)}{6}{6}{1}{\pwide{2}{5}{5} \ptall{5}{5}{5} \pany{3}{4}{4} \pany{4}{4}{4} \ptall{1}{1}{6} \ptall{2}{1}{6} \pany{0}{0}{3} \pany{3}{0}{3}}\hfill
+\patchespuzzle{April 28, 2026 (\#42)}{6}{6}{1}{\pany{0}{4}{4} \pany{1}{4}{8} \pany{1}{3}{2} \pwide{4}{3}{?} \pany{1}{2}{2} \pwide{4}{2}{?} \pwide{4}{1}{?} \ptall{5}{1}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{April 29, 2026 (\#43)}{6}{6}{1}{\pany{4}{5}{9} \pwide{1}{4}{?} \psquare{4}{1}{?} \pany{1}{0}{12}}\hfill
+\patchespuzzle{April 30, 2026 (\#44)}{7}{7}{0.8571}{\pwide{2}{6}{2} \pany{6}{6}{2} \pany{1}{5}{4} \psquare{5}{5}{4} \pany{0}{4}{3} \ptall{4}{4}{6} \pwide{1}{3}{2} \pwide{5}{3}{2} \psquare{2}{2}{9} \pany{6}{2}{3} \psquare{1}{1}{4} \pany{5}{1}{2} \pany{0}{0}{2} \pwide{4}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 1, 2026 (\#45)}{6}{6}{1}{\pany{5}{5}{6} \psquare{1}{4}{4} \ptall{2}{3}{4} \pwide{3}{2}{6} \pany{4}{1}{?} \pany{0}{0}{8}}\hfill
+\patchespuzzle{May 2, 2026 (\#46)}{8}{8}{0.75}{\pwide{4}{7}{?} \pwide{2}{6}{?} \pany{0}{5}{8} \pany{5}{5}{10} \pany{1}{3}{3} \pany{6}{3}{14} \ptall{4}{2}{?} \psquare{2}{1}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 3, 2026 (\#47)}{8}{8}{0.75}{\pany{1}{7}{2} \pany{7}{7}{?} \pany{2}{6}{3} \pany{3}{6}{4} \pany{4}{5}{4} \pany{7}{4}{?} \pany{0}{3}{?} \pany{3}{2}{5} \pany{4}{1}{6} \pany{5}{1}{7} \pany{0}{0}{?} \pany{6}{0}{8}}\hfill
+\patchespuzzle{May 4, 2026 (\#48)}{6}{6}{1}{\pany{1}{5}{6} \pany{0}{4}{2} \pany{2}{4}{2} \ptall{4}{3}{3} \psquare{3}{2}{4} \ptall{5}{2}{5} \ptall{1}{1}{6} \pwide{0}{0}{2} \pwide{2}{0}{6}}
+
+\newpage
+\noindent
+\patchespuzzle{May 5, 2026 (\#49)}{7}{7}{0.8571}{\ptall{0}{5}{2} \ptall{2}{5}{12} \ptall{4}{5}{6} \ptall{6}{5}{4} \pany{0}{1}{?} \pany{2}{1}{?} \pany{4}{1}{?} \pany{6}{1}{?}}\hfill
+\patchespuzzle{May 6, 2026 (\#50)}{6}{6}{1}{\psquare{0}{5}{4} \psquare{4}{5}{?} \pany{2}{4}{5} \ptall{0}{3}{6} \pany{5}{2}{2} \ptall{3}{1}{?} \pany{1}{0}{4} \pany{5}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 7, 2026 (\#51)}{7}{7}{0.8571}{\psquare{1}{5}{?} \pany{2}{5}{?} \pany{4}{5}{4} \psquare{5}{5}{?} \pany{1}{4}{4} \pany{5}{4}{4} \pany{1}{2}{2} \pany{5}{2}{6} \psquare{1}{1}{?} \pany{2}{1}{8} \pany{4}{1}{?} \psquare{5}{1}{?}}\hfill
+\patchespuzzle{May 8, 2026 (\#52)}{7}{7}{0.8571}{\pany{0}{6}{4} \pany{5}{6}{5} \pany{1}{5}{4} \pany{5}{5}{2} \ptall{2}{4}{6} \psquare{5}{4}{4} \pwide{1}{2}{2} \ptall{4}{2}{12} \pany{1}{1}{2} \pany{5}{1}{3} \pany{1}{0}{2} \pany{6}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 9, 2026 (\#53)}{8}{8}{0.75}{\psquare{2}{7}{?} \psquare{3}{7}{?} \pwide{4}{5}{?} \pwide{0}{4}{3} \pwide{4}{4}{2} \ptall{7}{4}{?} \psquare{0}{3}{?} \pwide{3}{3}{4} \psquare{7}{3}{4} \pwide{3}{2}{?} \pwide{4}{0}{?} \pwide{5}{0}{?}}\hfill
+\patchespuzzle{May 10, 2026 (\#54)}{8}{8}{0.75}{\pany{2}{7}{5} \pany{5}{7}{3} \pany{0}{6}{12} \pany{7}{6}{15} \pwide{0}{1}{?} \ptall{7}{1}{?} \pwide{2}{0}{?} \psquare{5}{0}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{May 11, 2026 (\#55)}{6}{6}{1}{\pwide{1}{4}{10} \ptall{0}{3}{6} \ptall{1}{3}{?} \psquare{4}{2}{?} \ptall{5}{2}{4} \psquare{4}{1}{4}}\hfill
+\patchespuzzle{May 12, 2026 (\#56)}{6}{6}{1}{\pany{1}{5}{3} \ptall{0}{4}{8} \ptall{3}{3}{?} \ptall{2}{2}{?} \ptall{5}{1}{6} \pany{4}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 13, 2026 (\#57)}{6}{6}{1}{\pany{1}{5}{5} \pany{3}{5}{3} \pany{5}{4}{3} \pany{0}{3}{3} \pwide{2}{3}{?} \psquare{3}{2}{?} \pany{5}{2}{3} \pany{0}{1}{3} \pany{2}{0}{3} \pany{4}{0}{3}}\hfill
+\patchespuzzle{May 14, 2026 (\#58)}{6}{6}{1}{\pwide{0}{5}{2} \pany{2}{5}{2} \pany{1}{4}{2} \pany{0}{3}{4} \ptall{2}{3}{6} \ptall{3}{2}{4} \pany{5}{2}{8} \pany{4}{1}{3} \pany{3}{0}{3} \pwide{5}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 15, 2026 (\#59)}{8}{8}{0.75}{\pany{1}{6}{4} \pany{2}{6}{2} \psquare{1}{5}{?} \pany{2}{5}{2} \pany{3}{4}{4} \pany{4}{4}{16} \pwide{3}{3}{?} \pany{4}{3}{4} \pany{5}{2}{2} \pany{6}{2}{2} \pwide{5}{1}{?} \pany{6}{1}{4}}\hfill
+\patchespuzzle{May 16, 2026 (\#60)}{8}{8}{0.75}{\pany{4}{7}{5} \pany{6}{7}{2} \pany{0}{6}{3} \pany{2}{6}{6} \pany{4}{5}{7} \pany{6}{5}{9} \ptall{0}{4}{?} \pany{2}{4}{5} \pany{5}{3}{2} \psquare{7}{3}{?} \pany{1}{2}{3} \pany{3}{2}{3} \pany{5}{1}{2} \pany{7}{1}{4} \pany{1}{0}{2} \pany{3}{0}{2}}
+
+\newpage
+\noindent
+\patchespuzzle{May 17, 2026 (\#61)}{7}{7}{0.8571}{\pany{1}{6}{3} \pany{1}{5}{2} \pany{4}{5}{?} \psquare{5}{5}{?} \pany{0}{3}{?} \psquare{1}{3}{?} \pany{5}{3}{9} \pany{6}{3}{3} \ptall{1}{1}{3} \ptall{2}{1}{2} \pany{5}{1}{?} \pany{5}{0}{?}}\hfill
+\patchespuzzle{May 18, 2026 (\#62)}{6}{6}{1}{\ptall{1}{5}{6} \pany{2}{5}{8} \psquare{5}{4}{4} \pany{5}{3}{2} \pany{0}{2}{2} \ptall{0}{1}{2} \pany{3}{0}{6} \ptall{4}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 19, 2026 (\#63)}{6}{6}{1}{\pany{0}{5}{6} \pwide{1}{5}{?} \pany{4}{4}{2} \psquare{4}{3}{?} \ptall{1}{2}{?} \pany{1}{1}{6} \ptall{4}{0}{?} \pany{5}{0}{5}}\hfill
+\patchespuzzle{May 20, 2026 (\#64)}{6}{6}{1}{\pwide{1}{5}{2} \pwide{4}{5}{4} \ptall{2}{3}{?} \pany{3}{3}{?} \pany{2}{2}{?} \pwide{3}{2}{?} \ptall{1}{0}{10} \pwide{4}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 21, 2026 (\#65)}{7}{7}{0.8571}{\pany{3}{5}{5} \psquare{2}{4}{?} \pany{6}{4}{9} \pany{1}{3}{8} \pany{5}{3}{3} \ptall{0}{2}{?} \pwide{4}{2}{?} \pany{3}{1}{8}}\hfill
+\patchespuzzle{May 22, 2026 (\#66)}{6}{6}{1}{\pany{2}{5}{6} \pany{3}{4}{2} \ptall{5}{4}{?} \pwide{2}{3}{6} \ptall{3}{2}{6} \ptall{0}{1}{?} \pany{2}{1}{2} \pany{3}{0}{4}}
+
+\newpage
+\noindent
+\patchespuzzle{May 23, 2026 (\#67)}{7}{7}{0.8571}{\pany{0}{6}{2} \pany{6}{6}{3} \pany{3}{5}{4} \pany{5}{5}{5} \ptall{2}{3}{?} \ptall{4}{3}{?} \pany{1}{1}{7} \pany{3}{1}{6} \pany{0}{0}{5} \pany{6}{0}{4}}\hfill
+\patchespuzzle{May 24, 2026 (\#68)}{8}{8}{0.75}{\pany{3}{7}{4} \pany{4}{7}{4} \psquare{2}{6}{4} \pwide{5}{6}{4} \pany{1}{5}{3} \pany{6}{5}{6} \pany{0}{4}{4} \pany{7}{4}{2} \pany{0}{3}{4} \pany{7}{3}{2} \pany{1}{2}{3} \pany{6}{2}{4} \ptall{2}{1}{6} \ptall{5}{1}{6} \pany{3}{0}{4} \pany{4}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 25, 2026 (\#69)}{6}{6}{1}{\pany{1}{5}{9} \pany{4}{5}{?} \pany{0}{4}{3} \pany{5}{4}{4} \pany{0}{1}{4} \pany{5}{1}{8} \pany{1}{0}{?} \pany{4}{0}{2}}\hfill
+\patchespuzzle{May 26, 2026 (\#70)}{6}{6}{1}{\pwide{4}{5}{2} \ptall{0}{4}{3} \ptall{1}{4}{6} \pwide{4}{4}{2} \pwide{1}{1}{6} \ptall{4}{1}{6} \ptall{5}{1}{5} \pwide{1}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 27, 2026 (\#71)}{6}{6}{1}{\psquare{0}{5}{4} \pwide{3}{5}{?} \pany{2}{4}{3} \pwide{1}{3}{2} \psquare{4}{2}{4} \pany{3}{1}{4} \psquare{2}{0}{?} \ptall{5}{0}{4}}\hfill
+\patchespuzzle{May 28, 2026 (\#72)}{6}{6}{1}{\pany{2}{5}{12} \ptall{4}{4}{?} \pany{0}{3}{4} \pany{5}{2}{6} \psquare{1}{1}{?} \pany{3}{0}{6}}
+
+\newpage
+\noindent
+\patchespuzzle{May 29, 2026 (\#73)}{7}{7}{0.8571}{\pany{5}{6}{3} \pany{2}{5}{?} \pany{6}{5}{6} \pany{1}{4}{3} \pwide{2}{4}{?} \pwide{3}{3}{6} \ptall{4}{2}{?} \pany{5}{2}{4} \pany{0}{1}{6} \pany{4}{1}{?} \pany{1}{0}{6}}\hfill
+\patchespuzzle{May 30, 2026 (\#74)}{8}{8}{0.75}{\pany{7}{7}{4} \psquare{1}{6}{?} \pwide{3}{5}{12} \pany{0}{4}{4} \pany{5}{4}{6} \pany{2}{3}{6} \pany{7}{3}{4} \ptall{4}{2}{12} \psquare{6}{1}{?} \pany{0}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{May 31, 2026 (\#75)}{8}{8}{0.75}{\ptall{0}{7}{?} \pwide{5}{7}{?} \pany{2}{5}{2} \pany{3}{5}{4} \pany{2}{4}{6} \pany{3}{4}{8} \pany{7}{3}{10} \pwide{0}{2}{?} \ptall{5}{2}{?} \pany{6}{1}{4} \pany{3}{0}{8}}\hfill
+\patchespuzzle{June 1, 2026 (\#76)}{6}{6}{1}{\pany{2}{5}{8} \ptall{4}{5}{4} \pany{3}{3}{2} \pany{5}{3}{6} \pany{0}{2}{3} \pany{2}{2}{6} \pwide{1}{0}{3} \pany{3}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 2, 2026 (\#77)}{6}{6}{1}{\ptall{1}{5}{?} \pwide{3}{5}{?} \pwide{5}{5}{?} \ptall{0}{4}{?} \ptall{2}{4}{?} \psquare{4}{4}{?} \ptall{1}{1}{2} \pwide{3}{1}{2} \ptall{5}{1}{2} \pwide{0}{0}{2} \pwide{2}{0}{2} \ptall{4}{0}{2}}\hfill
+\patchespuzzle{June 3, 2026 (\#78)}{7}{7}{0.8571}{\psquare{2}{5}{?} \pany{3}{5}{3} \pany{4}{5}{?} \pany{4}{4}{3} \pany{3}{3}{?} \pany{4}{3}{?} \pany{4}{2}{3} \psquare{2}{1}{?} \pany{3}{1}{3} \pany{4}{1}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{June 4, 2026 (\#79)}{6}{6}{1}{\pany{0}{5}{2} \pany{5}{5}{3} \psquare{1}{4}{4} \psquare{4}{4}{4} \pwide{2}{3}{?} \pwide{3}{3}{?} \ptall{2}{2}{?} \ptall{3}{2}{?} \psquare{1}{1}{4} \psquare{4}{1}{4} \pany{0}{0}{3} \pany{5}{0}{2}}\hfill
+\patchespuzzle{June 5, 2026 (\#80)}{7}{7}{0.8571}{\pany{1}{6}{?} \ptall{6}{5}{7} \pany{3}{4}{5} \pany{1}{3}{4} \pany{5}{3}{4} \pany{3}{2}{5} \ptall{0}{1}{4} \pany{5}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 6, 2026 (\#81)}{8}{8}{0.75}{\pany{0}{7}{8} \pany{6}{7}{7} \pany{1}{6}{3} \pany{5}{6}{5} \ptall{2}{5}{?} \pany{4}{5}{6} \pany{3}{4}{?} \pany{4}{3}{?} \pany{3}{2}{6} \psquare{5}{2}{?} \pany{2}{1}{2} \pany{6}{1}{4} \pany{1}{0}{6} \pany{7}{0}{7}}\hfill
+\patchespuzzle{June 7, 2026 (\#82)}{7}{7}{0.8571}{\psquare{1}{5}{?} \pany{3}{5}{2} \pwide{5}{5}{?} \pany{2}{4}{3} \pany{4}{4}{?} \pany{1}{3}{4} \pwide{3}{3}{?} \pany{5}{3}{6} \pany{2}{2}{3} \pany{4}{2}{?} \pany{1}{1}{4} \psquare{3}{1}{?} \pwide{5}{1}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 8, 2026 (\#83)}{6}{6}{1}{\pany{5}{5}{6} \pany{1}{4}{3} \psquare{4}{4}{4} \pany{3}{3}{2} \pany{2}{2}{4} \psquare{1}{1}{4} \pany{4}{1}{9} \pany{0}{0}{4}}\hfill
+\patchespuzzle{June 9, 2026 (\#84)}{6}{6}{1}{\pany{0}{5}{9} \pwide{3}{5}{2} \pany{5}{4}{4} \pany{4}{3}{6} \pany{1}{2}{2} \pany{0}{1}{4} \ptall{2}{0}{3} \pany{5}{0}{6}}
+
+\newpage
+\noindent
+\patchespuzzle{June 10, 2026 (\#85)}{6}{6}{1}{\pwide{1}{5}{3} \ptall{3}{5}{?} \pany{1}{3}{?} \ptall{3}{3}{4} \pwide{2}{2}{6} \pany{4}{2}{?} \pwide{2}{0}{?} \psquare{4}{0}{4}}\hfill
+\patchespuzzle{June 11, 2026 (\#86)}{8}{8}{0.75}{\pany{4}{7}{3} \pany{6}{7}{9} \pany{0}{6}{7} \ptall{3}{5}{4} \pany{5}{4}{4} \pany{2}{3}{14} \ptall{4}{2}{6} \pany{7}{1}{9} \pany{1}{0}{3} \pany{3}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 12, 2026 (\#87)}{7}{7}{0.8571}{\pany{2}{6}{6} \pany{6}{6}{4} \pwide{4}{5}{6} \pany{1}{4}{4} \ptall{5}{4}{3} \pany{3}{3}{?} \pwide{1}{2}{3} \pany{5}{2}{6} \ptall{2}{1}{2} \pany{0}{0}{4} \pany{4}{0}{6}}\hfill
+\patchespuzzle{June 13, 2026 (\#88)}{8}{8}{0.75}{\psquare{0}{7}{?} \pany{7}{7}{2} \pany{0}{5}{4} \psquare{2}{5}{?} \pany{7}{4}{3} \pany{0}{3}{2} \psquare{5}{2}{?} \pany{7}{2}{2} \pany{0}{0}{9} \psquare{7}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 14, 2026 (\#89)}{8}{8}{0.75}{\pany{0}{7}{6} \pany{3}{7}{6} \ptall{7}{7}{?} \pany{6}{6}{?} \pany{1}{4}{6} \pany{6}{3}{9} \pany{1}{1}{?} \ptall{0}{0}{?} \pany{4}{0}{9} \pany{7}{0}{9}}\hfill
+\patchespuzzle{June 15, 2026 (\#90)}{7}{7}{0.8571}{\pany{1}{6}{3} \ptall{3}{5}{4} \pany{0}{4}{18} \pany{6}{2}{7} \ptall{3}{1}{3} \pany{5}{0}{14}}
+
+\newpage
+\noindent
+\patchespuzzle{June 16, 2026 (\#91)}{6}{6}{1}{\pany{0}{5}{10} \ptall{5}{5}{?} \pwide{0}{3}{?} \pany{5}{3}{2} \pany{0}{2}{4} \pwide{5}{2}{?} \psquare{0}{0}{?} \pany{5}{0}{8}}\hfill
+\patchespuzzle{June 17, 2026 (\#92)}{6}{6}{1}{\pany{1}{4}{12} \pwide{2}{3}{6} \pany{3}{2}{12} \ptall{4}{1}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 18, 2026 (\#93)}{7}{7}{0.8571}{\ptall{0}{6}{?} \pwide{2}{6}{?} \ptall{4}{6}{?} \ptall{6}{6}{?} \ptall{1}{5}{?} \ptall{3}{5}{?} \ptall{5}{5}{?} \ptall{2}{4}{?} \pwide{4}{4}{?} \pany{2}{2}{4} \pany{4}{2}{2} \pany{1}{1}{4} \pany{3}{1}{3} \pany{5}{1}{3} \pany{0}{0}{3} \pany{2}{0}{3} \pany{4}{0}{2} \pany{6}{0}{2}}\hfill
+\patchespuzzle{June 19, 2026 (\#94)}{8}{8}{0.75}{\pany{0}{7}{5} \pany{7}{7}{3} \pany{1}{6}{3} \pany{6}{6}{5} \pany{3}{5}{?} \pany{4}{5}{?} \pany{1}{4}{3} \pany{6}{4}{3} \pany{1}{3}{4} \pany{6}{3}{6} \pany{3}{2}{?} \pany{4}{2}{?} \pany{1}{1}{8} \pany{6}{1}{4} \pany{0}{0}{6} \pany{7}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 20, 2026 (\#95)}{8}{8}{0.75}{\ptall{2}{6}{?} \pany{5}{6}{10} \pany{1}{5}{8} \pany{6}{5}{?} \pwide{4}{4}{8} \pwide{3}{3}{8} \pany{1}{2}{?} \pany{6}{2}{3} \pany{2}{1}{9} \pwide{5}{1}{?}}\hfill
+\patchespuzzle{June 21, 2026 (\#96)}{7}{7}{0.8571}{\pany{3}{6}{2} \psquare{1}{5}{4} \pwide{4}{5}{6} \pany{0}{4}{2} \pany{3}{4}{4} \pany{1}{3}{6} \pany{5}{3}{2} \pany{3}{2}{6} \pany{6}{2}{4} \ptall{2}{1}{6} \ptall{5}{1}{2} \pany{3}{0}{5}}
+
+\newpage
+\noindent
+\patchespuzzle{June 22, 2026 (\#97)}{6}{6}{1}{\psquare{0}{5}{9} \pany{5}{5}{6} \pany{5}{3}{6} \pany{0}{2}{3} \pany{0}{0}{2} \pwide{5}{0}{10}}\hfill
+\patchespuzzle{June 23, 2026 (\#98)}{7}{7}{0.8571}{\pwide{2}{6}{3} \ptall{3}{6}{3} \ptall{4}{6}{3} \pwide{1}{5}{?} \ptall{5}{5}{?} \pwide{0}{4}{3} \ptall{6}{4}{3} \ptall{2}{2}{4} \ptall{3}{2}{4} \psquare{4}{2}{4} \ptall{1}{1}{?} \psquare{5}{1}{?} \ptall{0}{0}{4} \ptall{6}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 24, 2026 (\#99)}{6}{6}{1}{\pany{2}{5}{5} \psquare{1}{4}{4} \pany{4}{4}{3} \pwide{5}{3}{6} \ptall{0}{2}{5} \pany{1}{1}{4} \pwide{4}{1}{3} \pany{3}{0}{6}}\hfill
+\patchespuzzle{June 25, 2026 (\#100)}{8}{8}{0.75}{\pany{1}{7}{5} \pany{4}{7}{5} \pany{0}{6}{5} \pany{3}{6}{5} \pany{7}{6}{5} \pany{6}{5}{5} \pany{5}{4}{5} \pany{2}{3}{4} \pany{1}{2}{3} \pany{0}{1}{3} \pany{4}{1}{6} \pany{7}{1}{3} \pany{3}{0}{2} \pany{6}{0}{8}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 26, 2026 (\#101)}{8}{8}{0.75}{\pany{0}{7}{16} \pwide{5}{5}{6} \ptall{4}{4}{2} \pwide{3}{3}{12} \pwide{2}{2}{12} \pany{7}{0}{16}}\hfill
+\patchespuzzle{June 27, 2026 (\#102)}{8}{8}{0.75}{\pany{0}{6}{16} \ptall{5}{5}{12} \ptall{4}{4}{8} \ptall{3}{3}{4} \ptall{2}{2}{8} \pany{7}{1}{16}}
+
+\newpage
+\noindent
+\patchespuzzle{June 28, 2026 (\#103)}{8}{8}{0.75}{\pany{3}{7}{5} \pany{6}{7}{6} \ptall{1}{6}{5} \pany{4}{5}{6} \pany{7}{5}{6} \pwide{2}{4}{6} \ptall{5}{3}{5} \pany{0}{2}{6} \pany{3}{2}{3} \pwide{6}{1}{8} \pany{1}{0}{4} \pany{4}{0}{4}}\hfill
+\patchespuzzle{June 29, 2026 (\#104)}{6}{6}{1}{\pany{0}{4}{3} \pany{1}{4}{4} \ptall{4}{4}{12} \pany{5}{4}{2} \pany{0}{1}{3} \pwide{1}{1}{6} \pany{4}{1}{2} \pany{5}{1}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{June 30, 2026 (\#105)}{6}{6}{1}{\ptall{3}{5}{?} \pwide{0}{4}{?} \ptall{5}{4}{?} \pany{0}{1}{9} \pany{5}{1}{3} \pany{2}{0}{5}}\hfill
+\patchespuzzle{July 1, 2026 (\#106)}{6}{6}{1}{\psquare{1}{5}{?} \ptall{5}{5}{2} \pany{3}{4}{?} \pany{5}{3}{5} \pany{0}{2}{5} \pany{2}{1}{?} \pwide{0}{0}{3} \psquare{4}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 2, 2026 (\#107)}{7}{7}{0.8571}{\pwide{0}{6}{?} \pwide{2}{6}{?} \ptall{4}{6}{?} \ptall{6}{6}{?} \pany{1}{5}{2} \pany{3}{5}{2} \ptall{5}{5}{3} \ptall{0}{4}{?} \ptall{6}{4}{?} \psquare{1}{3}{4} \pwide{5}{3}{3} \ptall{0}{2}{?} \ptall{6}{2}{?} \ptall{1}{1}{2} \pany{3}{1}{4} \pany{5}{1}{4} \ptall{0}{0}{?} \pwide{2}{0}{?} \pwide{4}{0}{?} \pwide{6}{0}{?}}\hfill
+\patchespuzzle{July 3, 2026 (\#108)}{8}{8}{0.75}{\psquare{3}{7}{?} \pany{7}{7}{4} \pany{0}{6}{3} \psquare{4}{5}{?} \pany{7}{5}{6} \pany{0}{4}{6} \pany{7}{3}{4} \pany{0}{2}{3} \psquare{3}{2}{?} \pany{7}{1}{4} \pany{0}{0}{8} \psquare{4}{0}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{July 4, 2026 (\#109)}{7}{7}{0.8571}{\pany{1}{6}{4} \psquare{5}{6}{4} \pany{0}{5}{4} \pany{6}{5}{4} \pwide{2}{4}{?} \pany{4}{4}{4} \pany{3}{3}{4} \pany{2}{2}{4} \ptall{4}{2}{?} \pany{0}{1}{4} \pany{6}{1}{4} \ptall{1}{0}{4} \pany{5}{0}{4}}\hfill
+\patchespuzzle{July 5, 2026 (\#110)}{7}{7}{0.8571}{\pwide{1}{6}{5} \pany{6}{6}{?} \pany{2}{5}{5} \pany{0}{3}{5} \pany{3}{3}{?} \pany{6}{3}{5} \pany{4}{1}{5} \pany{0}{0}{5} \ptall{5}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 6, 2026 (\#111)}{7}{7}{0.8571}{\psquare{0}{6}{?} \pwide{5}{6}{5} \ptall{1}{0}{10} \pany{6}{0}{30}}\hfill
+\patchespuzzle{July 7, 2026 (\#112)}{6}{6}{1}{\psquare{1}{4}{?} \psquare{1}{3}{4} \pwide{2}{3}{?} \pwide{3}{2}{?} \pwide{4}{2}{2} \pwide{4}{1}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 8, 2026 (\#113)}{6}{6}{1}{\pany{1}{5}{4} \pany{2}{4}{9} \pany{4}{4}{?} \pany{5}{3}{?} \pany{0}{2}{5} \pany{1}{1}{2} \pany{3}{1}{3} \pany{4}{0}{6}}\hfill
+\patchespuzzle{July 9, 2026 (\#114)}{7}{7}{0.8571}{\pany{4}{6}{2} \pwide{3}{5}{?} \pwide{2}{4}{?} \pany{1}{3}{3} \pany{5}{3}{14} \ptall{4}{2}{?} \psquare{3}{1}{?} \pany{2}{0}{9}}
+
+\newpage
+\noindent
+\patchespuzzle{July 10, 2026 (\#115)}{8}{8}{0.75}{\ptall{1}{6}{6} \ptall{3}{6}{?} \pwide{6}{6}{6} \ptall{2}{5}{?} \pwide{5}{5}{?} \pany{6}{4}{8} \pany{1}{3}{4} \ptall{2}{2}{?} \pwide{5}{2}{?} \pwide{1}{1}{6} \psquare{4}{1}{?} \pwide{6}{1}{6}}\hfill
+\patchespuzzle{July 11, 2026 (\#116)}{7}{7}{0.8571}{\pany{2}{6}{?} \pany{3}{6}{2} \psquare{4}{6}{?} \pwide{1}{5}{?} \pany{1}{4}{?} \pany{1}{3}{8} \pany{5}{3}{2} \pany{5}{2}{?} \psquare{5}{1}{?} \pwide{2}{0}{?} \pany{3}{0}{2} \pany{4}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 12, 2026 (\#117)}{8}{8}{0.75}{\pany{2}{7}{6} \pany{0}{6}{4} \pany{7}{6}{12} \ptall{4}{5}{4} \pwide{1}{4}{?} \pwide{6}{3}{?} \ptall{3}{2}{6} \pany{0}{1}{8} \pany{7}{1}{8} \pany{5}{0}{6}}\hfill
+\patchespuzzle{July 13, 2026 (\#118)}{7}{7}{0.8571}{\psquare{1}{5}{?} \pany{2}{5}{2} \pany{3}{5}{3} \pany{4}{5}{2} \psquare{5}{5}{?} \pany{1}{4}{2} \pany{5}{4}{2} \pany{1}{3}{2} \pany{2}{3}{3} \pany{3}{3}{2} \pany{4}{3}{5} \ptall{5}{3}{?} \pany{1}{2}{2} \pwide{1}{1}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 14, 2026 (\#119)}{7}{7}{0.8571}{\pwide{1}{6}{2} \pany{2}{6}{2} \pwide{5}{5}{6} \pany{6}{5}{2} \pany{1}{4}{4} \pwide{2}{4}{5} \psquare{4}{2}{9} \pany{5}{2}{4} \pany{0}{1}{4} \ptall{1}{1}{3} \pany{4}{0}{4} \psquare{5}{0}{4}}\hfill
+\patchespuzzle{July 15, 2026 (\#120)}{6}{6}{1}{\pany{0}{5}{6} \pwide{3}{5}{?} \pwide{5}{5}{?} \pwide{5}{3}{6} \pwide{0}{2}{2} \psquare{0}{0}{?} \ptall{2}{0}{?} \pany{5}{0}{9}}
+
+\newpage
+\noindent
+\patchespuzzle{July 16, 2026 (\#121)}{6}{6}{1}{\pany{0}{5}{8} \pany{4}{4}{8} \pany{2}{3}{?} \pany{3}{2}{?} \pany{1}{1}{8} \ptall{5}{0}{6}}\hfill
+\patchespuzzle{July 17, 2026 (\#122)}{7}{7}{0.8571}{\psquare{2}{6}{4} \pany{6}{6}{2} \pany{1}{5}{5} \pany{5}{5}{3} \pany{0}{4}{6} \pany{4}{4}{?} \pany{2}{2}{?} \pany{6}{2}{5} \pany{1}{1}{3} \pany{5}{1}{4} \pany{0}{0}{2} \pwide{4}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 18, 2026 (\#123)}{7}{7}{0.8571}{\ptall{2}{6}{?} \ptall{1}{5}{?} \ptall{3}{5}{3} \ptall{0}{4}{?} \ptall{4}{4}{?} \pwide{2}{2}{?} \pwide{6}{2}{?} \pwide{3}{1}{6} \pwide{5}{1}{?} \pwide{4}{0}{?}}\hfill
+\patchespuzzle{July 19, 2026 (\#124)}{8}{8}{0.75}{\ptall{1}{7}{?} \ptall{3}{7}{?} \psquare{7}{7}{?} \pany{2}{6}{4} \pany{4}{5}{3} \pany{0}{4}{3} \pany{6}{4}{4} \pany{1}{3}{4} \pany{7}{3}{5} \pany{3}{2}{8} \pany{5}{1}{4} \ptall{0}{0}{?} \pwide{4}{0}{?} \ptall{6}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 20, 2026 (\#125)}{7}{7}{0.8571}{\pany{0}{6}{8} \pany{6}{6}{16} \ptall{2}{5}{4} \ptall{4}{1}{6} \pany{0}{0}{9} \pany{6}{0}{6}}\hfill
+\patchespuzzle{July 21, 2026 (\#126)}{7}{7}{0.8571}{\psquare{1}{5}{4} \pwide{0}{4}{2} \ptall{2}{4}{6} \ptall{5}{4}{?} \ptall{0}{3}{4} \pwide{2}{3}{2} \pwide{4}{3}{?} \ptall{6}{3}{?} \ptall{1}{2}{4} \psquare{4}{2}{?} \pwide{6}{2}{?} \psquare{5}{1}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{July 22, 2026 (\#127)}{7}{7}{0.8571}{\pany{5}{6}{4} \pany{0}{5}{4} \pwide{3}{5}{6} \ptall{2}{3}{6} \pwide{4}{3}{6} \pwide{3}{1}{6} \pany{6}{1}{7} \pany{1}{0}{10}}\hfill
+\patchespuzzle{July 23, 2026 (\#128)}{6}{6}{1}{\pany{0}{5}{2} \pwide{3}{5}{?} \pany{1}{4}{3} \ptall{5}{4}{6} \pany{2}{3}{2} \pany{3}{2}{3} \ptall{0}{1}{5} \pany{4}{1}{2} \ptall{2}{0}{?} \pany{5}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 24, 2026 (\#129)}{6}{6}{1}{\pany{0}{5}{2} \psquare{3}{5}{?} \pany{1}{4}{4} \psquare{5}{4}{?} \pany{2}{3}{2} \pany{3}{2}{4} \ptall{0}{1}{?} \pany{4}{1}{2} \pwide{2}{0}{?} \pany{5}{0}{4}}\hfill
+\patchespuzzle{July 25, 2026 (\#130)}{8}{8}{0.75}{\pany{7}{7}{12} \pany{1}{6}{12} \ptall{4}{5}{6} \pwide{3}{4}{?} \pwide{4}{3}{?} \ptall{3}{2}{3} \pany{6}{1}{12} \pany{0}{0}{12}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 26, 2026 (\#131)}{8}{8}{0.75}{\pany{4}{7}{4} \pany{6}{7}{4} \pany{0}{6}{2} \pany{2}{6}{4} \ptall{4}{5}{6} \pwide{6}{5}{2} \pany{0}{4}{6} \pany{2}{4}{?} \pany{5}{3}{?} \pany{7}{3}{6} \ptall{1}{2}{6} \pwide{3}{2}{6} \pany{5}{1}{2} \pany{7}{1}{4} \pany{1}{0}{4} \pany{3}{0}{4}}\hfill
+\patchespuzzle{July 27, 2026 (\#132)}{6}{6}{1}{\ptall{0}{5}{6} \pany{2}{5}{4} \ptall{1}{4}{5} \pany{3}{4}{3} \pany{2}{1}{6} \ptall{4}{1}{4} \pany{3}{0}{3} \ptall{5}{0}{5}}
+
+\newpage
+\noindent
+\patchespuzzle{July 28, 2026 (\#133)}{6}{6}{1}{\pany{0}{5}{5} \pany{3}{4}{5} \pany{5}{4}{5} \pany{1}{3}{5} \psquare{4}{2}{?} \ptall{0}{1}{?} \psquare{2}{1}{?} \pany{5}{0}{5}}\hfill
+\patchespuzzle{July 29, 2026 (\#134)}{6}{6}{1}{\pany{2}{5}{4} \pany{3}{5}{3} \ptall{1}{3}{?} \pany{4}{3}{4} \pwide{1}{2}{?} \pany{4}{2}{6} \pany{2}{0}{6} \pany{3}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{July 30, 2026 (\#135)}{8}{8}{0.75}{\psquare{1}{7}{4} \pany{5}{7}{6} \pwide{2}{6}{6} \pany{6}{6}{9} \pwide{4}{4}{3} \pwide{3}{3}{8} \pany{1}{1}{12} \ptall{5}{1}{2} \pany{2}{0}{6} \ptall{6}{0}{8}}\hfill
+\patchespuzzle{July 31, 2026 (\#136)}{6}{6}{1}{\pany{0}{5}{8} \pany{5}{5}{6} \psquare{0}{0}{?} \ptall{5}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 1, 2026 (\#137)}{7}{7}{0.8571}{\pany{1}{6}{2} \pany{5}{6}{4} \pany{0}{5}{4} \pany{6}{5}{?} \pany{1}{4}{?} \psquare{5}{4}{?} \pany{0}{3}{?} \pwide{6}{3}{2} \pany{1}{2}{2} \pany{5}{2}{4} \pany{0}{1}{4} \pany{6}{1}{?} \pany{1}{0}{?} \psquare{5}{0}{?}}\hfill
+\patchespuzzle{August 2, 2026 (\#138)}{7}{7}{0.8571}{\pany{0}{6}{?} \pany{6}{6}{?} \pwide{2}{5}{2} \pany{3}{5}{2} \pany{4}{5}{2} \pany{4}{4}{2} \pany{3}{3}{?} \pany{2}{2}{2} \pany{2}{1}{2} \pany{3}{1}{2} \ptall{4}{1}{2} \pany{0}{0}{?} \pany{6}{0}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{August 3, 2026 (\#139)}{6}{6}{1}{\pany{0}{4}{3} \pany{1}{4}{8} \pany{4}{3}{8} \pany{5}{3}{3} \pany{0}{2}{3} \pany{1}{2}{8} \ptall{5}{1}{?}}\hfill
+\patchespuzzle{August 4, 2026 (\#140)}{6}{6}{1}{\ptall{2}{3}{?} \psquare{3}{3}{?} \pany{1}{2}{8} \pany{4}{2}{4} \pany{0}{1}{4} \pany{5}{1}{8}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 5, 2026 (\#141)}{8}{8}{0.75}{\psquare{6}{7}{?} \pany{2}{5}{15} \pany{5}{2}{25} \ptall{1}{0}{?}}\hfill
+\patchespuzzle{August 6, 2026 (\#142)}{7}{7}{0.8571}{\pany{3}{6}{8} \pany{4}{5}{6} \pany{4}{4}{5} \pany{5}{4}{2} \pany{0}{3}{2} \pany{6}{3}{8} \ptall{1}{2}{?} \pwide{2}{2}{?} \ptall{2}{1}{?} \pany{3}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 7, 2026 (\#143)}{7}{7}{0.8571}{\pany{1}{6}{7} \pany{4}{5}{7} \pany{0}{4}{7} \pany{6}{2}{?} \psquare{2}{1}{?} \pany{5}{0}{7}}\hfill
+\patchespuzzle{August 8, 2026 (\#144)}{8}{8}{0.75}{\pany{0}{7}{10} \pany{5}{5}{?} \pany{3}{4}{10} \ptall{4}{3}{?} \pany{2}{2}{10} \pany{7}{0}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{August 9, 2026 (\#145)}{8}{8}{0.75}{\pany{0}{7}{4} \pany{4}{7}{8} \ptall{1}{6}{?} \pany{3}{6}{3} \pany{2}{5}{3} \pany{1}{4}{2} \pany{3}{4}{2} \pany{7}{4}{4} \pany{0}{3}{8} \pany{4}{3}{6} \pany{6}{3}{6} \pany{5}{2}{3} \pany{4}{1}{3} \ptall{6}{1}{?} \pany{3}{0}{4} \pany{7}{0}{4}}\hfill
+\patchespuzzle{August 10, 2026 (\#146)}{6}{6}{1}{\pany{0}{5}{2} \pany{1}{5}{6} \ptall{4}{4}{5} \ptall{3}{3}{3} \ptall{2}{2}{4} \ptall{1}{1}{8} \pany{4}{0}{2} \pany{5}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 11, 2026 (\#147)}{6}{6}{1}{\pany{0}{5}{5} \pany{3}{5}{4} \pany{5}{5}{3} \pany{2}{3}{8} \pany{3}{2}{10} \pwide{0}{0}{?} \pwide{2}{0}{?} \pwide{5}{0}{?}}\hfill
+\patchespuzzle{August 12, 2026 (\#148)}{7}{7}{0.8571}{\pany{0}{6}{?} \pany{2}{6}{?} \pany{4}{6}{?} \pany{6}{6}{?} \pany{1}{3}{7} \pany{3}{3}{10} \pany{5}{3}{5} \pany{0}{0}{3} \pany{2}{0}{5} \pany{4}{0}{3} \pany{6}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 13, 2026 (\#149)}{7}{7}{0.8571}{\ptall{1}{6}{2} \ptall{4}{6}{6} \ptall{2}{5}{2} \ptall{6}{5}{?} \ptall{0}{1}{?} \ptall{4}{1}{8} \ptall{2}{0}{10} \ptall{5}{0}{6}}\hfill
+\patchespuzzle{August 14, 2026 (\#150)}{7}{7}{0.8571}{\pwide{0}{6}{?} \pwide{5}{6}{3} \pwide{2}{5}{6} \pwide{4}{4}{?} \pwide{0}{3}{?} \pwide{6}{3}{?} \pwide{2}{2}{4} \pwide{4}{1}{?} \pwide{1}{0}{6} \pwide{6}{0}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{August 15, 2026 (\#151)}{8}{8}{0.75}{\pany{2}{7}{?} \pany{3}{7}{?} \ptall{7}{7}{?} \pwide{5}{6}{?} \pany{1}{5}{?} \pany{4}{5}{?} \pany{6}{5}{?} \pany{7}{5}{?} \pany{0}{2}{2} \pany{1}{2}{2} \pany{3}{2}{2} \pany{6}{2}{2} \ptall{2}{1}{2} \pwide{0}{0}{2} \pany{4}{0}{2} \pany{5}{0}{2}}\hfill
+\patchespuzzle{August 16, 2026 (\#152)}{8}{8}{0.75}{\pany{2}{7}{4} \psquare{5}{7}{?} \pany{1}{6}{3} \ptall{6}{6}{3} \pany{0}{5}{2} \pany{2}{5}{6} \pwide{5}{5}{?} \ptall{7}{5}{?} \ptall{0}{2}{?} \pwide{2}{2}{?} \pany{5}{2}{12} \pany{7}{2}{2} \pwide{1}{1}{5} \pany{6}{1}{3} \pwide{2}{0}{?} \pany{5}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 17, 2026 (\#153)}{6}{6}{1}{\ptall{0}{5}{3} \pany{1}{5}{4} \psquare{2}{3}{4} \pany{3}{3}{2} \pany{2}{2}{9} \ptall{3}{2}{3} \pany{4}{0}{5} \ptall{5}{0}{6}}\hfill
+\patchespuzzle{August 18, 2026 (\#154)}{6}{6}{1}{\pwide{0}{5}{3} \pany{3}{5}{2} \pany{3}{4}{6} \psquare{1}{3}{?} \pany{5}{3}{4} \pany{0}{2}{6} \ptall{4}{2}{?} \pany{2}{1}{4} \pany{2}{0}{2} \pwide{5}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 19, 2026 (\#155)}{6}{6}{1}{\pany{1}{5}{5} \pany{3}{5}{9} \pany{2}{4}{4} \ptall{0}{3}{6} \pwide{5}{2}{3} \pany{3}{1}{2} \pany{2}{0}{3} \pany{4}{0}{4}}\hfill
+\patchespuzzle{August 20, 2026 (\#156)}{7}{7}{0.8571}{\pany{4}{4}{?} \pany{5}{4}{?} \pwide{1}{3}{?} \pany{2}{3}{2} \pany{4}{3}{4} \ptall{5}{3}{?} \pany{1}{2}{?} \pany{2}{2}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{August 21, 2026 (\#157)}{7}{7}{0.8571}{\psquare{3}{6}{4} \pany{2}{5}{4} \ptall{5}{5}{?} \pany{3}{4}{4} \pany{6}{4}{3} \pany{2}{3}{4} \pany{4}{3}{4} \pany{0}{2}{5} \pany{3}{2}{4} \pwide{1}{1}{?} \pany{4}{1}{4} \pwide{3}{0}{4}}\hfill
+\patchespuzzle{August 22, 2026 (\#158)}{7}{7}{0.8571}{\pany{2}{6}{2} \pany{3}{6}{2} \pany{4}{6}{2} \pany{1}{5}{6} \pany{5}{5}{4} \ptall{0}{4}{6} \ptall{6}{4}{6} \pany{2}{2}{3} \pany{3}{2}{3} \pany{4}{2}{3} \pany{1}{1}{2} \pany{5}{1}{6} \pany{0}{0}{2} \pany{6}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 23, 2026 (\#159)}{8}{8}{0.75}{\pany{2}{7}{8} \pwide{6}{6}{6} \pany{1}{5}{4} \pwide{4}{5}{5} \pany{7}{4}{7} \pany{0}{3}{5} \pwide{3}{2}{12} \pany{6}{2}{4} \pwide{1}{1}{6} \pany{5}{0}{7}}\hfill
+\patchespuzzle{August 24, 2026 (\#160)}{6}{6}{1}{\pany{3}{4}{2} \ptall{4}{4}{12} \ptall{2}{3}{12} \ptall{3}{2}{4} \psquare{1}{1}{4} \pany{2}{1}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 25, 2026 (\#161)}{6}{6}{1}{\pany{0}{5}{?} \pany{4}{5}{?} \pany{1}{4}{6} \pany{3}{3}{4} \pany{2}{2}{9} \pany{4}{1}{8} \pany{1}{0}{?} \pany{5}{0}{?}}\hfill
+\patchespuzzle{August 26, 2026 (\#162)}{6}{6}{1}{\ptall{4}{5}{?} \ptall{1}{4}{6} \ptall{2}{3}{3} \ptall{5}{3}{?} \ptall{0}{2}{?} \ptall{3}{2}{3} \ptall{4}{1}{3} \ptall{1}{0}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{August 27, 2026 (\#163)}{6}{6}{1}{\pany{2}{5}{3} \ptall{3}{4}{4} \pwide{0}{3}{?} \pany{4}{3}{5} \pany{1}{2}{3} \ptall{5}{2}{?} \pwide{2}{1}{4} \pany{3}{0}{5}}\hfill
+\patchespuzzle{August 28, 2026 (\#164)}{7}{7}{0.8571}{\ptall{1}{6}{?} \pany{6}{6}{5} \pany{3}{5}{3} \pany{0}{4}{6} \pwide{2}{4}{4} \ptall{5}{4}{4} \ptall{1}{2}{6} \psquare{4}{2}{4} \pany{6}{2}{5} \pany{3}{1}{3} \pany{0}{0}{4} \pwide{5}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 29, 2026 (\#165)}{7}{7}{0.8571}{\pwide{0}{6}{?} \pwide{1}{5}{?} \psquare{2}{4}{?} \ptall{6}{4}{6} \ptall{1}{3}{?} \pany{5}{3}{5} \ptall{0}{2}{?} \pany{4}{2}{5} \pany{5}{1}{5} \pwide{6}{0}{6}}\hfill
+\patchespuzzle{August 30, 2026 (\#166)}{8}{8}{0.75}{\pany{3}{7}{4} \pany{4}{7}{6} \pany{0}{5}{6} \pany{2}{5}{3} \pany{5}{5}{3} \pany{7}{5}{3} \ptall{0}{4}{?} \pwide{7}{4}{?} \pany{1}{3}{6} \pany{6}{3}{9} \pany{3}{1}{4} \pany{4}{1}{4} \pany{2}{0}{4} \pany{5}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{August 31, 2026 (\#167)}{6}{6}{1}{\pwide{1}{4}{8} \pany{4}{4}{?} \pany{1}{1}{?} \ptall{4}{1}{12}}\hfill
+\patchespuzzle{September 1, 2026 (\#168)}{6}{6}{1}{\psquare{0}{4}{4} \pwide{2}{4}{6} \ptall{0}{3}{2} \ptall{1}{3}{2} \pwide{2}{3}{2} \pany{3}{2}{?} \pany{5}{2}{?} \pany{3}{1}{?} \pany{4}{1}{?} \pany{5}{1}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{September 2, 2026 (\#169)}{6}{6}{1}{\psquare{1}{5}{?} \pwide{2}{5}{?} \pany{4}{3}{5} \pany{5}{3}{6} \pany{0}{2}{3} \pany{1}{2}{6} \ptall{3}{0}{?} \ptall{4}{0}{?}}\hfill
+\patchespuzzle{September 3, 2026 (\#170)}{7}{7}{0.8571}{\pany{2}{6}{4} \pwide{4}{6}{6} \pany{3}{5}{8} \psquare{0}{4}{4} \pany{6}{4}{3} \pany{1}{3}{2} \pany{5}{3}{4} \pany{0}{2}{6} \ptall{6}{2}{3} \pany{3}{1}{4} \pwide{2}{0}{2} \pany{4}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 4, 2026 (\#171)}{7}{7}{0.8571}{\ptall{0}{6}{?} \pwide{6}{6}{?} \pany{2}{4}{2} \pany{3}{4}{2} \pany{4}{4}{4} \pany{2}{3}{4} \pany{4}{3}{2} \pany{2}{2}{3} \pany{3}{2}{3} \pany{4}{2}{6} \pwide{0}{0}{?} \ptall{6}{0}{?}}\hfill
+\patchespuzzle{September 5, 2026 (\#172)}{7}{7}{0.8571}{\pany{0}{6}{5} \pany{5}{6}{5} \pany{1}{5}{5} \ptall{6}{5}{5} \ptall{4}{4}{5} \psquare{2}{2}{?} \pwide{0}{1}{?} \pany{5}{1}{?} \pany{1}{0}{?} \pany{6}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 6, 2026 (\#173)}{8}{8}{0.75}{\pwide{4}{7}{6} \ptall{1}{6}{6} \ptall{6}{6}{6} \pwide{3}{5}{?} \psquare{7}{4}{?} \pwide{0}{3}{6} \ptall{4}{2}{6} \ptall{1}{1}{6} \ptall{6}{1}{6} \ptall{3}{0}{6}}\hfill
+\patchespuzzle{September 7, 2026 (\#174)}{6}{6}{1}{\ptall{0}{5}{2} \pany{1}{4}{10} \pwide{1}{3}{3} \ptall{3}{3}{?} \psquare{2}{2}{?} \psquare{4}{2}{4} \pany{4}{1}{2} \pwide{5}{0}{2}}
+
+\newpage
+\noindent
+\patchespuzzle{September 8, 2026 (\#175)}{6}{6}{1}{\ptall{1}{5}{6} \pany{2}{5}{?} \psquare{5}{4}{4} \pany{5}{3}{8} \pany{0}{2}{4} \ptall{0}{1}{2} \pany{3}{0}{?} \psquare{4}{0}{4}}\hfill
+\patchespuzzle{September 9, 2026 (\#176)}{7}{7}{0.8571}{\pany{1}{5}{6} \pany{3}{5}{12} \ptall{2}{4}{5} \pany{1}{3}{10} \pany{5}{3}{4} \ptall{4}{2}{4} \pany{3}{1}{4} \pany{5}{1}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 10, 2026 (\#177)}{6}{6}{1}{\pany{0}{5}{4} \pany{5}{5}{6} \pany{3}{3}{?} \pany{2}{2}{?} \pany{0}{0}{10} \pany{5}{0}{8}}\hfill
+\patchespuzzle{September 11, 2026 (\#178)}{6}{6}{1}{\pany{2}{5}{5} \pany{1}{4}{5} \ptall{0}{3}{?} \pany{3}{3}{6} \ptall{2}{2}{?} \pany{5}{2}{5} \ptall{4}{1}{?} \psquare{3}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 12, 2026 (\#179)}{7}{7}{0.8571}{\pany{0}{6}{3} \pwide{4}{6}{4} \pany{2}{5}{9} \ptall{6}{5}{6} \pany{1}{3}{3} \pany{5}{3}{2} \ptall{0}{1}{3} \pany{4}{1}{12} \pwide{2}{0}{3} \pany{6}{0}{4}}\hfill
+\patchespuzzle{September 13, 2026 (\#180)}{8}{8}{0.75}{\pany{0}{7}{8} \ptall{1}{6}{?} \pany{5}{6}{5} \pany{6}{6}{6} \pany{2}{5}{6} \ptall{3}{4}{?} \ptall{4}{3}{?} \pany{5}{2}{6} \pany{1}{1}{3} \pany{2}{1}{4} \ptall{6}{1}{?} \pany{7}{0}{7}}
+
+\newpage
+\noindent
+\patchespuzzle{September 14, 2026 (\#181)}{6}{6}{1}{\pany{1}{5}{3} \pany{4}{5}{3} \pany{1}{4}{?} \pwide{4}{4}{6} \psquare{1}{1}{9} \pany{4}{1}{?} \pany{1}{0}{2} \pany{4}{0}{4}}\hfill
+\patchespuzzle{September 15, 2026 (\#182)}{6}{6}{1}{\pany{2}{5}{?} \pany{3}{5}{?} \pany{0}{4}{3} \pany{5}{4}{15} \pany{0}{1}{3} \pany{5}{1}{5} \pany{2}{0}{?} \pany{3}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 16, 2026 (\#183)}{7}{7}{0.8571}{\pwide{0}{6}{8} \pany{4}{6}{?} \ptall{6}{6}{4} \pany{0}{4}{?} \pany{3}{3}{16} \pany{6}{2}{?} \psquare{0}{0}{4} \pany{2}{0}{?} \pwide{6}{0}{2}}\hfill
+\patchespuzzle{September 17, 2026 (\#184)}{6}{6}{1}{\ptall{2}{5}{?} \psquare{3}{4}{?} \pwide{2}{3}{?} \ptall{4}{3}{?} \pany{5}{3}{?} \pany{0}{2}{?} \ptall{1}{2}{?} \pwide{3}{2}{?} \pwide{2}{1}{?} \psquare{3}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 18, 2026 (\#185)}{7}{7}{0.8571}{\pany{2}{5}{?} \pany{3}{5}{4} \pany{1}{4}{4} \pany{4}{4}{?} \pany{2}{2}{8} \pany{5}{2}{?} \pany{3}{1}{?} \pany{4}{1}{3}}\hfill
+\patchespuzzle{September 19, 2026 (\#186)}{8}{8}{0.75}{\pwide{1}{7}{?} \pany{6}{7}{4} \pwide{0}{6}{?} \ptall{2}{6}{?} \pany{5}{6}{4} \pany{7}{6}{4} \pwide{1}{5}{?} \pany{6}{5}{4} \psquare{1}{2}{?} \pany{6}{2}{3} \pwide{0}{1}{?} \ptall{2}{1}{?} \pany{5}{1}{9} \pany{7}{1}{4} \pwide{1}{0}{?} \pany{6}{0}{5}}
+
+\newpage
+\noindent
+\patchespuzzle{September 20, 2026 (\#187)}{7}{7}{0.8571}{\pany{1}{6}{3} \pany{5}{6}{3} \pany{0}{5}{3} \pwide{2}{5}{3} \ptall{4}{5}{3} \pany{6}{5}{3} \pany{3}{4}{3} \psquare{3}{2}{?} \ptall{0}{1}{?} \ptall{2}{1}{?} \psquare{4}{1}{?} \ptall{6}{1}{?} \ptall{1}{0}{?} \pwide{5}{0}{?}}\hfill
+\patchespuzzle{September 21, 2026 (\#188)}{6}{6}{1}{\pany{2}{5}{6} \ptall{1}{4}{?} \pany{2}{4}{5} \ptall{3}{1}{?} \pany{4}{1}{8} \pwide{3}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 22, 2026 (\#189)}{6}{6}{1}{\pwide{1}{5}{6} \pwide{2}{4}{6} \pany{3}{3}{9} \pany{2}{2}{6} \pwide{3}{1}{3} \pwide{4}{0}{6}}\hfill
+\patchespuzzle{September 23, 2026 (\#190)}{7}{7}{0.8571}{\pany{1}{5}{?} \pany{2}{5}{2} \pwide{3}{5}{?} \pany{1}{4}{?} \pany{2}{4}{2} \pany{3}{4}{2} \pany{3}{2}{2} \pany{4}{2}{3} \pany{5}{2}{?} \psquare{3}{1}{?} \pany{4}{1}{2} \pany{5}{1}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 24, 2026 (\#191)}{7}{7}{0.8571}{\ptall{2}{6}{6} \pany{5}{5}{10} \pany{0}{4}{3} \pany{3}{3}{7} \pany{6}{2}{5} \pany{1}{1}{12} \pwide{4}{0}{6}}\hfill
+\patchespuzzle{September 25, 2026 (\#192)}{7}{7}{0.8571}{\pany{0}{6}{14} \ptall{2}{4}{?} \pany{4}{4}{9} \pany{2}{2}{6} \psquare{4}{2}{?} \pany{6}{0}{5}}
+
+\newpage
+\noindent
+\patchespuzzle{September 26, 2026 (\#193)}{8}{8}{0.75}{\psquare{6}{7}{?} \psquare{3}{6}{?} \psquare{0}{5}{?} \psquare{4}{5}{?} \psquare{3}{2}{?} \psquare{7}{2}{?} \pany{4}{1}{?} \pany{1}{0}{?}}\hfill
+\patchespuzzle{September 27, 2026 (\#194)}{8}{8}{0.75}{\pany{0}{7}{?} \pany{6}{7}{2} \pany{2}{6}{6} \pany{7}{6}{?} \pany{1}{5}{3} \ptall{5}{5}{3} \psquare{3}{4}{4} \pwide{4}{3}{3} \ptall{2}{2}{4} \pany{6}{2}{5} \pany{0}{1}{?} \pany{5}{1}{6} \pany{1}{0}{6} \pany{7}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 28, 2026 (\#195)}{6}{6}{1}{\ptall{0}{4}{?} \pany{1}{4}{?} \pany{2}{4}{?} \psquare{3}{4}{?} \pany{2}{1}{12} \pany{3}{1}{?} \pany{4}{1}{?} \pany{5}{1}{6}}\hfill
+\patchespuzzle{September 29, 2026 (\#196)}{7}{7}{0.8571}{\pwide{3}{6}{10} \pany{0}{3}{15} \pany{6}{3}{10} \pwide{3}{0}{14}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{September 30, 2026 (\#197)}{7}{7}{0.8571}{\pwide{0}{6}{?} \pany{6}{6}{4} \pwide{4}{5}{3} \pany{2}{3}{16} \pany{4}{3}{9} \pwide{2}{1}{8} \pany{0}{0}{2} \psquare{6}{0}{?}}\hfill
+\patchespuzzle{October 1, 2026 (\#198)}{7}{7}{0.8571}{\pany{1}{5}{4} \pany{3}{5}{2} \pany{5}{5}{4} \ptall{2}{4}{3} \pany{4}{4}{3} \pany{1}{3}{4} \ptall{3}{3}{2} \pany{5}{3}{6} \pany{2}{2}{4} \ptall{4}{2}{2} \pany{1}{1}{6} \pany{3}{1}{3} \pany{5}{1}{6}}
+
+\newpage
+\noindent
+\patchespuzzle{October 2, 2026 (\#199)}{7}{7}{0.8571}{\pany{2}{6}{?} \pany{3}{6}{2} \pany{4}{6}{2} \pwide{1}{5}{?} \pany{5}{5}{?} \pwide{4}{4}{2} \pwide{3}{3}{?} \psquare{2}{2}{?} \pany{1}{1}{?} \psquare{5}{1}{?} \pany{2}{0}{2} \pany{3}{0}{2} \pany{4}{0}{2}}\hfill
+\patchespuzzle{October 3, 2026 (\#200)}{8}{8}{0.75}{\pany{6}{7}{7} \pany{5}{6}{6} \ptall{2}{5}{?} \pany{4}{5}{5} \ptall{1}{4}{?} \pany{7}{4}{8} \ptall{0}{3}{?} \pany{6}{3}{7} \pany{3}{2}{3} \pany{5}{2}{6} \pany{2}{1}{4} \pany{1}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 4, 2026 (\#201)}{8}{8}{0.75}{\pany{0}{7}{6} \pany{7}{7}{4} \pwide{1}{6}{6} \ptall{6}{6}{2} \pany{2}{5}{2} \pany{5}{5}{4} \pany{4}{4}{2} \pany{3}{3}{4} \ptall{2}{2}{6} \pany{5}{2}{6} \pwide{1}{1}{6} \ptall{6}{1}{6} \pany{0}{0}{6} \pany{7}{0}{4}}\hfill
+\patchespuzzle{October 5, 2026 (\#202)}{6}{6}{1}{\ptall{0}{5}{5} \pany{3}{4}{6} \pany{4}{4}{3} \pany{5}{4}{3} \pany{3}{3}{3} \pwide{4}{2}{5} \pwide{5}{1}{5} \pany{3}{0}{4} \pany{4}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 6, 2026 (\#203)}{6}{6}{1}{\pany{0}{5}{?} \pany{5}{5}{?} \psquare{2}{2}{4} \psquare{3}{2}{9} \pany{0}{1}{3} \pany{5}{1}{5} \pany{2}{0}{3} \pany{3}{0}{3}}\hfill
+\patchespuzzle{October 7, 2026 (\#204)}{7}{7}{0.8571}{\ptall{0}{5}{?} \ptall{1}{5}{?} \ptall{2}{5}{?} \psquare{2}{4}{?} \ptall{3}{4}{?} \ptall{4}{4}{?} \pany{2}{2}{9} \pany{3}{2}{2} \pany{4}{2}{2} \pany{4}{1}{4} \pany{5}{1}{4} \pany{6}{1}{7}}
+
+\newpage
+\noindent
+\patchespuzzle{October 8, 2026 (\#205)}{7}{7}{0.8571}{\ptall{0}{6}{?} \ptall{6}{6}{?} \ptall{1}{5}{?} \ptall{5}{5}{?} \ptall{2}{4}{6} \ptall{4}{4}{5} \ptall{0}{3}{?} \ptall{3}{3}{?} \ptall{6}{3}{?} \ptall{1}{2}{6} \ptall{5}{2}{6} \ptall{2}{1}{?} \ptall{4}{1}{?} \ptall{3}{0}{?}}\hfill
+\patchespuzzle{October 9, 2026 (\#206)}{7}{7}{0.8571}{\pwide{6}{6}{?} \pany{1}{5}{9} \pany{4}{4}{9} \pany{0}{3}{?} \pany{6}{3}{?} \pany{2}{2}{9} \pany{5}{1}{9} \ptall{0}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 10, 2026 (\#207)}{8}{8}{0.75}{\pany{2}{6}{6} \ptall{6}{6}{?} \pany{1}{5}{6} \pany{3}{5}{9} \ptall{7}{5}{?} \pwide{6}{4}{?} \psquare{1}{3}{?} \pwide{0}{2}{?} \pany{4}{2}{9} \pany{6}{2}{4} \psquare{1}{1}{?} \pany{5}{1}{12}}\hfill
+\patchespuzzle{October 11, 2026 (\#208)}{7}{7}{0.8571}{\pwide{2}{6}{6} \psquare{1}{5}{?} \psquare{5}{5}{?} \ptall{6}{4}{3} \ptall{0}{2}{6} \psquare{1}{1}{?} \psquare{5}{1}{?} \pwide{4}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 12, 2026 (\#209)}{6}{6}{1}{\pany{0}{5}{6} \psquare{4}{5}{9} \ptall{0}{3}{4} \pany{2}{3}{6} \pany{3}{2}{2} \psquare{5}{2}{4} \pwide{1}{0}{3} \pany{5}{0}{2}}\hfill
+\patchespuzzle{October 13, 2026 (\#210)}{6}{6}{1}{\pany{0}{5}{5} \ptall{5}{5}{5} \pany{2}{4}{6} \pany{3}{3}{6} \pany{2}{2}{3} \pany{3}{1}{3} \psquare{0}{0}{4} \pany{5}{0}{4}}
+
+\newpage
+\noindent
+\patchespuzzle{October 14, 2026 (\#211)}{6}{6}{1}{\ptall{1}{5}{2} \ptall{0}{4}{?} \psquare{2}{4}{9} \ptall{1}{3}{4} \pany{4}{2}{2} \pany{3}{1}{6} \pany{5}{1}{?} \pany{4}{0}{2}}\hfill
+\patchespuzzle{October 15, 2026 (\#212)}{8}{8}{0.75}{\pany{3}{7}{5} \pany{5}{7}{3} \pany{1}{6}{4} \pany{7}{6}{4} \pwide{4}{5}{5} \pany{0}{4}{6} \ptall{2}{4}{5} \ptall{5}{3}{5} \pany{7}{3}{4} \ptall{3}{2}{5} \pany{0}{1}{4} \pany{6}{1}{6} \pany{2}{0}{3} \pany{4}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 16, 2026 (\#213)}{7}{7}{0.8571}{\pany{2}{6}{3} \pany{1}{5}{6} \psquare{3}{5}{?} \ptall{2}{4}{?} \ptall{4}{2}{?} \psquare{3}{1}{?} \pany{5}{1}{12} \pany{4}{0}{3}}\hfill
+\patchespuzzle{October 17, 2026 (\#214)}{6}{6}{1}{\pany{5}{5}{2} \ptall{4}{4}{?} \pwide{3}{3}{?} \ptall{2}{2}{?} \psquare{1}{1}{?} \pany{0}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 18, 2026 (\#215)}{8}{8}{0.75}{\pany{3}{7}{2} \pwide{2}{6}{?} \pany{3}{6}{2} \pwide{1}{5}{?} \psquare{2}{5}{?} \ptall{0}{4}{?} \ptall{1}{4}{?} \ptall{6}{3}{?} \ptall{7}{3}{?} \ptall{5}{2}{?} \pwide{6}{2}{?} \pany{4}{1}{8} \pwide{5}{1}{?} \pany{4}{0}{5}}\hfill
+\patchespuzzle{October 19, 2026 (\#216)}{7}{7}{0.8571}{\pany{2}{5}{6} \pany{3}{5}{2} \pany{1}{4}{4} \pany{4}{4}{9} \pany{1}{3}{8} \pany{4}{3}{6} \ptall{2}{2}{?} \ptall{3}{2}{?} \ptall{2}{1}{2} \pwide{3}{1}{8}}
+
+\newpage
+\noindent
+\patchespuzzle{October 20, 2026 (\#217)}{7}{7}{0.8571}{\pany{0}{6}{3} \pany{5}{6}{5} \ptall{1}{5}{?} \pany{2}{4}{5} \pany{3}{3}{7} \pany{4}{2}{7} \ptall{5}{1}{?} \pany{1}{0}{3} \pany{6}{0}{7}}\hfill
+\patchespuzzle{October 21, 2026 (\#218)}{7}{7}{0.8571}{\pany{2}{6}{8} \pany{6}{6}{7} \ptall{1}{3}{6} \ptall{3}{3}{6} \ptall{5}{3}{8} \pany{0}{0}{8} \pany{4}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 22, 2026 (\#219)}{7}{7}{0.8571}{\pany{0}{6}{3} \ptall{4}{6}{6} \pany{1}{5}{3} \pany{2}{4}{3} \ptall{6}{4}{6} \ptall{3}{3}{5} \ptall{0}{2}{6} \pany{4}{2}{4} \pany{5}{1}{3} \pwide{2}{0}{6} \pany{6}{0}{4}}\hfill
+\patchespuzzle{October 23, 2026 (\#220)}{6}{6}{1}{\pany{4}{5}{6} \pany{1}{4}{4} \pwide{4}{3}{?} \psquare{1}{2}{?} \pany{4}{1}{8} \pany{1}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 24, 2026 (\#221)}{8}{8}{0.75}{\pwide{2}{7}{?} \psquare{3}{7}{?} \ptall{5}{6}{?} \psquare{6}{6}{4} \pany{0}{4}{2} \pwide{7}{4}{?} \psquare{0}{3}{?} \pany{7}{3}{4} \pwide{1}{1}{2} \psquare{2}{1}{?} \pwide{4}{0}{?} \ptall{5}{0}{?}}\hfill
+\patchespuzzle{October 25, 2026 (\#222)}{8}{8}{0.75}{\pany{5}{7}{3} \psquare{7}{7}{4} \psquare{1}{6}{?} \pwide{3}{6}{3} \pany{5}{5}{3} \pwide{7}{5}{?} \psquare{1}{4}{?} \pany{3}{4}{5} \pany{4}{3}{6} \pwide{6}{3}{?} \ptall{0}{2}{?} \pany{2}{2}{6} \pwide{4}{1}{6} \ptall{6}{1}{?} \pwide{0}{0}{2} \pany{2}{0}{2}}
+
+\newpage
+\noindent
+\patchespuzzle{October 26, 2026 (\#223)}{6}{6}{1}{\pany{0}{5}{2} \pany{1}{5}{6} \ptall{4}{4}{4} \pany{2}{3}{2} \pany{3}{2}{6} \ptall{1}{1}{8} \pany{4}{0}{2} \pany{5}{0}{6}}\hfill
+\patchespuzzle{October 27, 2026 (\#224)}{7}{7}{0.8571}{\pwide{1}{6}{?} \psquare{2}{5}{?} \pany{0}{4}{2} \pany{4}{4}{15} \pany{2}{2}{12} \pany{6}{2}{7} \ptall{5}{1}{?} \psquare{4}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 28, 2026 (\#225)}{6}{6}{1}{\pany{2}{5}{5} \pany{3}{5}{?} \ptall{1}{3}{?} \ptall{4}{3}{?} \psquare{1}{2}{?} \ptall{4}{2}{?} \pany{2}{0}{?} \pany{3}{0}{3}}\hfill
+\patchespuzzle{October 29, 2026 (\#226)}{6}{6}{1}{\ptall{0}{5}{?} \pany{2}{5}{4} \pany{1}{4}{3} \pany{0}{3}{4} \psquare{2}{3}{?} \pany{4}{2}{3} \psquare{3}{1}{?} \ptall{5}{1}{?} \pany{4}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{October 30, 2026 (\#227)}{7}{7}{0.8571}{\pany{3}{6}{6} \pany{6}{6}{4} \pwide{1}{5}{4} \ptall{4}{5}{?} \pany{0}{4}{4} \pwide{2}{3}{?} \pwide{4}{3}{?} \pany{6}{2}{3} \pwide{2}{1}{?} \ptall{5}{1}{6} \pany{0}{0}{6} \pany{3}{0}{3}}\hfill
+\patchespuzzle{October 31, 2026 (\#228)}{7}{7}{0.8571}{\pany{3}{6}{15} \psquare{6}{5}{?} \pany{0}{4}{3} \pany{6}{2}{6} \ptall{0}{1}{?} \pany{3}{0}{12}}
+
+\newpage
+\noindent
+\patchespuzzle{November 1, 2026 (\#229)}{8}{8}{0.75}{\pany{0}{7}{4} \pwide{7}{7}{?} \ptall{1}{6}{4} \pany{6}{6}{?} \pany{2}{5}{6} \pany{6}{5}{3} \pwide{2}{4}{6} \psquare{5}{3}{4} \pany{1}{2}{4} \pany{5}{2}{5} \pany{1}{1}{?} \pwide{6}{1}{6} \ptall{0}{0}{?} \pany{7}{0}{7}}\hfill
+\patchespuzzle{November 2, 2026 (\#230)}{6}{6}{1}{\ptall{2}{5}{2} \ptall{3}{5}{2} \psquare{1}{4}{?} \ptall{4}{4}{?} \pwide{3}{3}{2} \pwide{2}{2}{2} \ptall{1}{1}{?} \pany{1}{0}{2} \pany{2}{0}{2} \pany{3}{0}{2} \pany{4}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 3, 2026 (\#231)}{6}{6}{1}{\pany{1}{4}{4} \pwide{4}{4}{?} \pany{1}{3}{3} \pwide{4}{3}{?} \pany{1}{2}{2} \pwide{4}{2}{?} \pany{1}{1}{6} \pwide{4}{1}{?}}\hfill
+\patchespuzzle{November 4, 2026 (\#232)}{6}{6}{1}{\pwide{2}{5}{6} \pany{3}{4}{3} \pwide{2}{3}{6} \psquare{3}{2}{?} \pany{2}{1}{?} \pwide{3}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 5, 2026 (\#233)}{6}{6}{1}{\pwide{0}{5}{6} \pwide{3}{4}{8} \pany{0}{3}{8} \pany{5}{2}{4} \pwide{2}{1}{4} \pwide{5}{0}{6}}\hfill
+\patchespuzzle{November 6, 2026 (\#234)}{7}{7}{0.8571}{\ptall{0}{6}{6} \pwide{2}{6}{6} \ptall{6}{6}{6} \ptall{4}{5}{6} \pwide{2}{4}{6} \ptall{4}{2}{6} \pwide{2}{1}{6} \pany{0}{0}{2} \pany{4}{0}{3} \pany{6}{0}{2}}
+
+\newpage
+\noindent
+\patchespuzzle{November 7, 2026 (\#235)}{8}{8}{0.75}{\pany{0}{7}{3} \pany{3}{7}{3} \pany{4}{7}{3} \pany{7}{7}{?} \pany{6}{6}{3} \ptall{1}{5}{3} \pany{6}{5}{3} \pany{0}{4}{3} \pany{2}{4}{3} \pwide{4}{4}{3} \psquare{3}{3}{4} \pany{5}{3}{4} \pany{7}{3}{4} \pany{1}{2}{4} \ptall{6}{2}{?} \pany{1}{1}{?} \pany{0}{0}{4} \pany{3}{0}{4} \pany{4}{0}{?} \pany{7}{0}{4}}\hfill
+\patchespuzzle{November 8, 2026 (\#236)}{8}{8}{0.75}{\psquare{2}{7}{?} \ptall{4}{6}{?} \psquare{6}{5}{?} \pwide{0}{4}{?} \ptall{7}{3}{8} \pwide{1}{2}{8} \pwide{3}{1}{8} \ptall{5}{0}{8}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 9, 2026 (\#237)}{6}{6}{1}{\psquare{2}{5}{9} \psquare{4}{4}{?} \ptall{0}{3}{?} \ptall{5}{2}{?} \psquare{1}{1}{9} \ptall{3}{0}{?}}\hfill
+\patchespuzzle{November 10, 2026 (\#238)}{6}{6}{1}{\pany{0}{5}{6} \ptall{2}{4}{2} \pany{4}{4}{6} \pany{5}{3}{4} \pany{0}{2}{3} \pany{1}{1}{4} \pwide{3}{1}{6} \pany{5}{0}{5}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 11, 2026 (\#239)}{7}{7}{0.8571}{\pany{3}{6}{6} \pany{3}{5}{8} \pany{4}{5}{?} \pany{0}{4}{3} \pany{1}{4}{2} \psquare{0}{3}{4} \pwide{6}{3}{3} \pany{5}{2}{2} \pany{6}{2}{2} \pany{2}{1}{?} \pany{3}{1}{3} \pany{3}{0}{4}}\hfill
+\patchespuzzle{November 12, 2026 (\#240)}{7}{7}{0.8571}{\pany{1}{6}{8} \pany{5}{5}{5} \pany{0}{4}{6} \ptall{2}{3}{6} \pany{3}{3}{?} \ptall{4}{3}{3} \pany{6}{2}{5} \pany{1}{1}{6} \pany{5}{0}{7}}
+
+\newpage
+\noindent
+\patchespuzzle{November 13, 2026 (\#241)}{6}{6}{1}{\pwide{5}{5}{?} \ptall{4}{4}{?} \ptall{3}{3}{?} \psquare{2}{2}{?} \psquare{1}{1}{?} \ptall{0}{0}{?}}\hfill
+\patchespuzzle{November 14, 2026 (\#242)}{8}{8}{0.75}{\pany{0}{7}{4} \pany{2}{6}{6} \pany{5}{6}{6} \pwide{7}{5}{8} \pwide{1}{4}{4} \pwide{6}{3}{8} \ptall{0}{2}{6} \pany{2}{1}{6} \pany{5}{1}{8} \pany{7}{0}{8}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 15, 2026 (\#243)}{8}{8}{0.75}{\pany{3}{7}{4} \pany{7}{7}{?} \pany{1}{6}{6} \pany{4}{6}{3} \ptall{6}{5}{?} \pany{1}{4}{3} \pwide{2}{4}{?} \pwide{5}{3}{?} \pany{6}{3}{4} \pwide{1}{2}{?} \pany{3}{1}{6} \pany{6}{1}{9} \pany{0}{0}{?} \pany{4}{0}{3}}\hfill
+\patchespuzzle{November 16, 2026 (\#244)}{6}{6}{1}{\pany{0}{5}{6} \psquare{1}{5}{4} \pany{4}{4}{9} \pwide{2}{3}{2} \pwide{3}{2}{3} \pany{1}{1}{6} \ptall{4}{0}{3} \pany{5}{0}{3}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 17, 2026 (\#245)}{6}{6}{1}{\pany{1}{5}{3} \pany{2}{5}{6} \pany{0}{4}{2} \pany{0}{3}{4} \ptall{5}{2}{?} \pwide{5}{1}{?} \psquare{3}{0}{?} \pwide{4}{0}{?}}\hfill
+\patchespuzzle{November 18, 2026 (\#246)}{6}{6}{1}{\pwide{0}{5}{6} \ptall{1}{4}{?} \pwide{2}{3}{6} \pwide{3}{2}{?} \pwide{4}{1}{6} \ptall{5}{0}{?}}
+
+\newpage
+\noindent
+\patchespuzzle{November 19, 2026 (\#247)}{6}{6}{1}{\pany{2}{5}{3} \pany{4}{5}{3} \psquare{1}{4}{?} \pany{3}{4}{3} \pany{5}{4}{3} \pany{0}{1}{4} \pany{2}{1}{4} \psquare{4}{1}{?} \pany{1}{0}{4} \pany{3}{0}{4}}\hfill
+\patchespuzzle{November 20, 2026 (\#248)}{7}{7}{0.8571}{\psquare{1}{6}{?} \pany{5}{6}{3} \pwide{4}{5}{?} \ptall{6}{5}{?} \pany{1}{4}{4} \pany{6}{4}{2} \psquare{1}{3}{4} \psquare{3}{3}{?} \ptall{5}{3}{3} \pany{0}{2}{5} \pany{5}{2}{2} \pwide{0}{1}{?} \pwide{2}{1}{?} \pany{1}{0}{5} \pwide{5}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 21, 2026 (\#249)}{8}{8}{0.75}{\pwide{0}{7}{3} \pany{7}{7}{7} \pwide{1}{6}{3} \pany{6}{6}{?} \pany{2}{5}{3} \psquare{5}{5}{?} \pany{1}{4}{3} \ptall{6}{4}{?} \pany{1}{3}{3} \ptall{6}{3}{?} \pany{2}{2}{3} \pwide{5}{2}{?} \pwide{1}{1}{3} \pany{6}{1}{?} \ptall{0}{0}{3} \pany{7}{0}{7}}\hfill
+\patchespuzzle{November 22, 2026 (\#250)}{8}{8}{0.75}{\pany{2}{7}{4} \pany{5}{7}{4} \psquare{1}{6}{?} \pany{7}{6}{5} \pany{0}{5}{4} \ptall{4}{5}{?} \pwide{6}{4}{?} \ptall{1}{3}{?} \psquare{3}{2}{?} \pany{7}{2}{4} \pany{0}{1}{3} \ptall{6}{1}{?} \pany{2}{0}{4} \pany{5}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 23, 2026 (\#251)}{6}{6}{1}{\pwide{0}{5}{2} \pany{5}{5}{?} \ptall{1}{4}{2} \psquare{4}{4}{?} \ptall{2}{3}{2} \ptall{3}{3}{2} \ptall{2}{2}{3} \ptall{3}{2}{3} \ptall{1}{1}{?} \ptall{4}{1}{3} \pany{0}{0}{?} \ptall{5}{0}{3}}\hfill
+\patchespuzzle{November 24, 2026 (\#252)}{6}{6}{1}{\ptall{1}{5}{2} \pany{0}{4}{2} \psquare{2}{4}{4} \pany{4}{4}{4} \pany{1}{1}{6} \ptall{3}{1}{6} \pany{5}{1}{6} \pwide{4}{0}{6}}
+
+\newpage
+\noindent
+\patchespuzzle{November 25, 2026 (\#253)}{7}{7}{0.8571}{\pwide{5}{5}{?} \pany{1}{4}{4} \psquare{2}{4}{?} \pany{5}{4}{6} \pwide{1}{2}{?} \psquare{4}{2}{?} \pany{5}{2}{6} \pany{1}{1}{4}}\hfill
+\patchespuzzle{November 26, 2026 (\#254)}{6}{6}{1}{\pwide{4}{5}{?} \pwide{3}{4}{?} \pany{5}{4}{5} \pany{4}{3}{5} \pany{1}{2}{2} \pany{0}{1}{5} \ptall{2}{1}{?} \ptall{1}{0}{?}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 27, 2026 (\#255)}{8}{8}{0.75}{\ptall{0}{7}{?} \pany{7}{7}{8} \psquare{3}{6}{?} \pany{4}{6}{2} \pwide{2}{5}{?} \pany{5}{5}{6} \pwide{2}{4}{?} \pany{5}{4}{2} \pwide{3}{3}{?} \pany{4}{3}{4} \pwide{2}{2}{?} \pany{5}{2}{4} \ptall{2}{1}{?} \pany{5}{1}{4} \ptall{3}{0}{?} \pany{4}{0}{2}}\hfill
+\patchespuzzle{November 28, 2026 (\#256)}{7}{7}{0.8571}{\pwide{4}{6}{6} \pwide{2}{5}{6} \ptall{1}{4}{6} \pany{6}{4}{7} \pany{3}{3}{3} \pany{0}{2}{3} \ptall{5}{2}{6} \ptall{4}{1}{6} \pwide{2}{0}{6}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{November 29, 2026 (\#257)}{7}{7}{0.8571}{\pany{0}{6}{4} \pany{4}{6}{4} \psquare{1}{5}{4} \psquare{3}{5}{4} \pany{2}{4}{4} \psquare{4}{2}{?} \psquare{3}{1}{?} \ptall{5}{1}{?} \psquare{2}{0}{?} \pwide{6}{0}{?}}\hfill
+\patchespuzzle{November 30, 2026 (\#258)}{6}{6}{1}{\pany{0}{5}{12} \pwide{3}{3}{12} \ptall{2}{2}{3} \pany{5}{0}{9}}
+
+\newpage
+\noindent
+\patchespuzzle{December 1, 2026 (\#259)}{6}{6}{1}{\pwide{3}{5}{3} \pany{5}{5}{4} \pany{2}{4}{6} \pany{0}{3}{5} \pany{4}{3}{2} \pany{1}{2}{2} \pany{5}{2}{4} \pany{3}{1}{6} \pany{0}{0}{2} \ptall{2}{0}{2}}\hfill
+\patchespuzzle{December 2, 2026 (\#260)}{6}{6}{1}{\pany{2}{5}{?} \pwide{2}{4}{5} \pany{0}{3}{?} \ptall{1}{3}{6} \psquare{4}{2}{?} \pany{5}{2}{5} \pwide{3}{1}{?} \pany{3}{0}{4}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{December 3, 2026 (\#261)}{6}{6}{1}{\pany{2}{5}{6} \psquare{1}{4}{?} \pany{0}{3}{4} \pany{3}{3}{4} \pany{2}{2}{8} \pany{5}{2}{4} \psquare{4}{1}{?} \pany{3}{0}{2}}\hfill
+\patchespuzzle{December 4, 2026 (\#262)}{7}{7}{0.8571}{\pany{0}{6}{2} \pany{2}{6}{3} \pany{4}{6}{2} \ptall{6}{6}{2} \ptall{1}{5}{3} \pany{5}{5}{3} \pany{0}{4}{2} \pany{2}{4}{2} \psquare{4}{4}{4} \pany{6}{4}{2} \pany{0}{2}{2} \psquare{2}{2}{4} \pany{4}{2}{2} \pany{6}{2}{2} \pany{1}{1}{3} \pwide{5}{1}{3} \pwide{0}{0}{2} \pany{2}{0}{2} \pany{4}{0}{2} \pany{6}{0}{2}}
+
+\vspace{1.2em}
+\noindent
+\patchespuzzle{December 5, 2026 (\#263)}{7}{7}{0.8571}{\pwide{1}{6}{?} \pany{6}{5}{?} \pany{0}{4}{5} \pany{4}{4}{10} \pany{2}{2}{15} \pany{6}{2}{5} \pany{0}{1}{?} \psquare{5}{0}{?}}
+\end{document}
