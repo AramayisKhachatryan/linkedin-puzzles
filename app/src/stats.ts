@@ -1,5 +1,6 @@
 // Statistics page: tiles, solve-time trend, average by weekday level, recent solves, export/import.
-import { fmtSeconds, fmtTime, replaceAll, SolveRecord, solves, WD, WEEKDAYS } from "./store";
+import { fmtSeconds, fmtTime, GameId, replaceAll, SolveRecord, solves, WD, WEEKDAYS } from "./store";
+import { GAMES } from "./games";
 import { el, svg } from "./ui";
 
 type Range = "7" | "30" | "all";
@@ -12,12 +13,18 @@ const median = (xs: number[]) => {
 const puzzleLabel = (key: string) => (key.startsWith("g") ? "Generated" : `#${key.slice(1)}`);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
-export function renderStats(root: HTMLElement): () => void {
+export function renderStats(root: HTMLElement, game: GameId, onGame: (id: GameId) => void): () => void {
   const draw = () => {
-    const all = solves().filter((s) => s.game === "tango");
+    const all = solves().filter((s) => s.game === game);
     const cutoff = range === "all" ? 0 : Date.now() - Number(range) * 86400000;
     const data = all.filter((s) => Date.parse(s.at) >= cutoff);
 
+    const games = el("div", { class: "chips", role: "group", "aria-label": "Game" });
+    for (const g of GAMES) {
+      const b = el("button", { class: "chip" + (g.id === game ? " on" : ""), "aria-pressed": String(g.id === game) }, g.name);
+      b.addEventListener("click", () => onGame(g.id));
+      games.append(b);
+    }
     const filters = el("div", { class: "chips", role: "group", "aria-label": "Time range" });
     for (const [v, label] of [["7", "7 days"], ["30", "30 days"], ["all", "All time"]] as [Range, string][]) {
       const b = el("button", { class: "chip" + (range === v ? " on" : ""), "aria-pressed": String(range === v) }, label);
@@ -26,7 +33,7 @@ export function renderStats(root: HTMLElement): () => void {
     }
 
     if (!data.length) {
-      root.replaceChildren(filters, el("p", { class: "muted center" }, all.length ? "No solves in this period." : "No solves yet. Play a puzzle and your times show up here."), tools());
+      root.replaceChildren(games, filters, el("p", { class: "muted center" }, all.length ? "No solves in this period." : "No solves yet. Play a puzzle and your times show up here."), tools());
       return;
     }
 
@@ -43,7 +50,7 @@ export function renderStats(root: HTMLElement): () => void {
       tile("Median", fmtSeconds(median(times))),
       tile("Best", fmtSeconds(Math.min(...times))));
 
-    root.replaceChildren(filters, hero, tiles,
+    root.replaceChildren(games, filters, hero, tiles,
       el("section", { class: "card" }, el("h2", {}, "Solve times"), trendChart(data)),
       el("section", { class: "card" }, el("h2", {}, "Average time by weekday level"),
         el("p", { class: "muted small" }, "Solves without hints, grouped by the weekday the puzzle was published."), weekdayBars(clean)),

@@ -1,7 +1,9 @@
 // Solve history, kept in localStorage on this device.
 
+export type GameId = "tango" | "queens" | "zip" | "patches";
+
 export interface SolveRecord {
-  game: "tango";
+  game: GameId;
   puzzle: string;        // "a789" = archive #789, "g..." = generated (later)
   weekday: number;       // difficulty level of the puzzle: 0 = Monday ... 6 = Sunday
   mode: string;          // how it was opened: "play" | "week" | "archive"

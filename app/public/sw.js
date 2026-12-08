@@ -1,5 +1,5 @@
 // Offline support: puzzles and pages come from the network when online, from the cache otherwise.
-const CACHE = "puzzles-v1";
+const CACHE = "puzzles-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {

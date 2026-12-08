@@ -22,20 +22,20 @@ New puzzles appear around midnight US Pacific time.
 
 1. Install LaTeX if `pdflatex` is missing:
    `apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-pictures`
-2. `python3 scripts/add_puzzle.py --last <game>` for each game to see where each archive ends.
-   Collect **every** missing date up to today, not only today (a previous run may have failed).
-3. For each missing puzzle, search the web (e.g. "LinkedIn Queens #950", "LinkedIn Zip answer December 6 2026")
-   and reconstruct the **puzzle as given** (clues, not just the answer) from answer sites, their images or embedded data.
+2. Run `scripts/daily_update.sh`. It finds every puzzle missing up to today (a previous run may have failed),
+   downloads it from the sources below, checks it has exactly one solution equal to the published answer,
+   adds it with `scripts/add_puzzle.py`, rebuilds the PDFs and runs `--check` for every game.
+   Sources (both embed the full puzzle as JSON):
+   - Queens, Tango, Zip: `https://wordanswer.today/linkedin-<game>-answers/<number>`
+   - Patches: `https://awa.games/linkedin-games/patches/<number>/`
    Known pitfall: bloxodes.com returns the same placeholder puzzle on every date; don't use it.
-4. Convert it to the macros in `docs/PUZZLE_FORMAT.md` (row 0 is the **bottom** row).
-5. **Verify before adding**: write a quick solver and check that the puzzle has exactly one solution,
-   and that it matches the published answer when one is available. If two sources disagree or the solver finds
-   0 or several solutions, don't add it.
-   Never invent or guess a puzzle.
-6. Add it: `python3 scripts/add_puzzle.py <game> "<Month D, YYYY>" <N> <cols> <rows> '<body>'`
-   (dates must be added in order; the script refuses gaps).
-7. If a puzzle can't be found or verified, record it in `docs/MISSING.md` (date, game, number, reason)
-   and leave later dates of that game for the next run, since the archive can't have gaps.
-   Remove the line once the puzzle is added.
-8. `scripts/build_pdfs.sh`, then `python3 scripts/add_puzzle.py --check <game>` for every game.
-9. Commit (`Add daily puzzles for <date>`) and push to `main`. The owner has authorised direct commits and pushes to `main`.
+3. If the script reports a puzzle it couldn't fetch or verify (for example a source changed its format or
+   hasn't published yet), search the web for that puzzle and reconstruct the **puzzle as given** (clues, not just
+   the answer) from another source. Convert it to the macros in `docs/PUZZLE_FORMAT.md` (row 0 is the **bottom** row),
+   verify it the same way (exactly one solution, matching the published answer) and add it with
+   `python3 scripts/add_puzzle.py <game> "<Month D, YYYY>" <N> <cols> <rows> '<body>'` (dates in order; no gaps).
+   Never invent or guess a puzzle. If it still can't be verified, record it in `docs/MISSING.md`
+   (date, game, number, reason) and leave later dates of that game for the next run. Remove the line once added.
+   If a source changed format, fix the parser in `scripts/fetch_puzzles.py`.
+4. Commit (`Add daily puzzles for <date>`) and push to `main`. The owner has authorised direct commits and pushes to `main`.
+   Pushing to `main` also redeploys the app with the new puzzles.
