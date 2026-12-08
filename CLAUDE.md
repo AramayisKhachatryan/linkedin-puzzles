@@ -1,7 +1,7 @@
 # LinkedIn Puzzles: notes for Claude
 
 The repo archives the daily LinkedIn puzzles **Queens, Tango, Zip and Patches**.
-`app/` is the app for playing and training (Tango first).
+`app/` is the app for playing and training all four games.
 
 - `tex/<game>_puzzles.tex`: one line per puzzle; format in `docs/PUZZLE_FORMAT.md`.
 - `pdf/<game>_puzzles.pdf`: compiled from the `.tex` files; always commit them together.
@@ -10,7 +10,10 @@ The repo archives the daily LinkedIn puzzles **Queens, Tango, Zip and Patches**.
 - `app/`: the training web app (TypeScript + Vite, no framework), deployed to GitHub Pages by
   `.github/workflows/pages.yml` on every push to `main`. It reads JSON made by `scripts/tex_to_json.py`
   at build time (`app/public/data/` is generated, not committed). iPhone is the main device.
-  Tango mechanics must match LinkedIn's (tap cycles empty → sun → moon, live rule-break stripes).
+  Mechanics must match LinkedIn's, with live rule-break stripes: Tango tap cycles empty → sun → moon;
+  Queens tap cycles empty → ✕ → queen, drag marks ✕; Zip drag draws the path from 1, dragging back retracts;
+  Patches drag corner to corner draws a patch, tap removes it, clue tiles are shaped like the patch they ask for.
+  Each game is `app/src/<game>/rules.ts` (rules + solver) and `game.ts` (board); `shell.ts` is the shared frame.
   Run `npm test` and `npm run build` in `app/` before pushing app changes.
   Difficulty rating and the puzzle generator are described in `docs/TANGO_DIFFICULTY.md`.
 

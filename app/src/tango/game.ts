@@ -9,7 +9,7 @@ const ERROR_DELAY = 400; // ms before a rule break is shown, so quick taps throu
 
 const MESSAGES: Record<Violation["kind"], string> = {
   triple: "Only 2 {sun} or 2 {moon} can be next to each other.",
-  count: "Each row and column needs 3 {sun} and 3 {moon}.",
+  count: "Each row and column needs {half} {sun} and {half} {moon}.",
   equal: "Cells joined by = must be the same.",
   opposite: "Cells joined by × must be opposite.",
 };
@@ -56,7 +56,7 @@ export function tangoBoard(p: TangoPuzzle, ctx: BoardCtx): Board {
     if (vs.length) {
       if (!shownErr) ctx.countError();
       shownErr = true;
-      ctx.setMessage(MESSAGES[vs[0].kind], "error");
+      ctx.setMessage(MESSAGES[vs[0].kind].replaceAll("{half}", String(n / 2)), "error");
     } else {
       if (shownErr) ctx.setMessage("");
       shownErr = false;

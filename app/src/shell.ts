@@ -35,6 +35,7 @@ export interface PlayOptions {
   next: () => void;
   backHref: string;
   difficulty?: string;   // shown after solving
+  footer?: HTMLElement;  // shown under the controls, e.g. a legend
 }
 
 export function mountPlay(root: HTMLElement, opt: PlayOptions, makeBoard: (ctx: BoardCtx) => Board): () => void {
@@ -74,7 +75,7 @@ export function mountPlay(root: HTMLElement, opt: PlayOptions, makeBoard: (ctx: 
     el("a", { class: "back", href: opt.backHref, "aria-label": "Back" }, "‹"),
     el("div", { class: "game-title" }, el("strong", {}, opt.title), el("span", {}, opt.subtitle)),
     timer);
-  const page = el("div", { class: `game game-${opt.game}` }, top, boardWrap, msg, el("div", { class: "controls" }, btnUndo, btnHint, btnClear));
+  const page = el("div", { class: `game game-${opt.game}` }, top, boardWrap, msg, el("div", { class: "controls" }, btnUndo, btnHint, btnClear), opt.footer ?? null);
   root.replaceChildren(page);
 
   btnUndo.addEventListener("click", () => { if (ctx.active() && board.undo()) undos++; });

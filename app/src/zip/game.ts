@@ -58,47 +58,75 @@ export function zipBoard(p: ZipPuzzle, ctx: BoardCtx): Board {
   }
 
   // ---- input
-  let down = false, before: number[] = [], last = -1;
-  const step = (i: number) => {
-    if (i < 0 || i === last) return;
+  let down = false, before: number[] = [], last = -1, blockedMsg = false, lastX = 0, lastY = 0;
+
+  /** Cells from the path's end to i: one step, a straight line, or an L (fast swipes skip cells). */
+  const routesTo = (i: number): number[][] => {
+    const end = path[path.length - 1];
+    const er = Math.floor(end / n), ec = end % n, ir = Math.floor(i / n), ic = i % n;
+    const line = (r0: number, c0: number, r1: number, c1: number) => {
+      const out: number[] = [], dr = Math.sign(r1 - r0), dc = Math.sign(c1 - c0);
+      for (let r = r0, c = c0; r !== r1 || c !== c1; ) { r += dr; c += dc; out.push(r * n + c); }
+      return out;
+    };
+    if (er === ir || ec === ic) return [line(er, ec, ir, ic)];
+    return [[...line(er, ec, er, ic), ...line(er, ic, ir, ic)], [...line(er, ec, ir, ec), ...line(ir, ec, ir, ic)]];
+  };
+
+  const tryRoute = (route: number[]): boolean => {
+    const saved = path.slice();
+    for (const j of route) {
+      if (!canEnter(j)) {
+        if (b.numberAt.has(j) && !path.includes(j) && b.adjacent(path[path.length - 1], j)) blockedMsg = true;
+        path = saved;
+        return false;
+      }
+      path.push(j);
+    }
+    return true;
+  };
+
+  const step = (i: number, fromDown: boolean) => {
+    if (i < 0 || i === last || !ctx.active()) return;
     last = i;
     const idx = path.indexOf(i);
     if (idx >= 0) {                       // back over the path: take it back to here
-      if (idx < path.length - 1) { path = path.slice(0, idx + 1); changed(); }
+      if (idx < path.length - 1) { path = path.slice(0, idx + 1); ctx.log(-3, path.length); changed(); }
       return;
     }
-    const end = path[path.length - 1];
-    // a fast swipe can skip cells: walk a straight line from the end
-    const er = Math.floor(end / n), ec = end % n, ir = Math.floor(i / n), ic = i % n;
-    const route: number[] = [];
-    if (er === ir || ec === ic) {
-      const dr = Math.sign(ir - er), dc = Math.sign(ic - ec);
-      for (let r = er + dr, c = ec + dc; ; r += dr, c += dc) {
-        route.push(r * n + c);
-        if (r === ir && c === ic) break;
+    // Pressing a cell only extends the path from a neighbour; while dragging, skipped cells are filled in.
+    const routes = fromDown ? (b.adjacent(path[path.length - 1], i) ? [[i]] : []) : routesTo(i);
+    blockedMsg = false;
+    for (const route of routes) {
+      if (tryRoute(route)) {
+        route.forEach((j) => ctx.log(j, path.length));
+        changed();
+        return;
       }
-    } else return;
-    for (const j of route) {
-      if (!canEnter(j)) {
-        const num = b.numberAt.get(j);
-        if (num !== undefined && !path.includes(j) && b.adjacent(path[path.length - 1], j)) ctx.setMessage("Connect the numbers in order.", "error");
-        break;
-      }
-      path.push(j);
-      ctx.log(j, path.length);
     }
-    changed();
+    if (blockedMsg) ctx.setMessage("Connect the numbers in order.", "error");
   };
+
+  const points = (e: PointerEvent) => (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]);
   board.addEventListener("pointerdown", (e) => {
     if (!ctx.active()) return;
     e.preventDefault();
     const i = cellAt(board, n, e.clientX, e.clientY);
     if (i < 0) return;
     board.setPointerCapture(e.pointerId);
-    down = true; before = path.slice(); last = -1;
-    step(i);
+    down = true; before = path.slice(); last = -1; lastX = e.clientX; lastY = e.clientY;
+    step(i, true);
   });
-  board.addEventListener("pointermove", (e) => { if (down) step(cellAt(board, n, e.clientX, e.clientY)); });
+  board.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    // follow the finger's track in small steps so the cells it really crossed are used
+    const stepLen = board.getBoundingClientRect().width / n / 4;
+    for (const pt of points(e)) {
+      const dx = pt.clientX - lastX, dy = pt.clientY - lastY, k = Math.max(1, Math.ceil(Math.hypot(dx, dy) / stepLen));
+      for (let t = 1; t <= k; t++) step(cellAt(board, n, lastX + (dx * t) / k, lastY + (dy * t) / k), false);
+      lastX = pt.clientX; lastY = pt.clientY;
+    }
+  });
   const up = () => {
     if (!down) return;
     down = false;

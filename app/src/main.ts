@@ -61,9 +61,10 @@ async function openNext(g: GameDef, mode: string) {
     const p = randomOf(fresh.length ? fresh : pool);
     return location.replace(`#/${g.id}/p/${p.id}?mode=${mode}`);
   }
+  const my = routeSeq;
   shell("Generating…", `#/${g.id}`, el("p", { class: "muted center" }, "Making a new puzzle"));
   const e = await nextGenerated(weekday ?? Math.floor(Math.random() * 7));
-  location.replace(`#/${g.id}/g/${e.key}?mode=${mode}`);
+  if (my === routeSeq) location.replace(`#/${g.id}/g/${e.key}?mode=${mode}`); // unless the player went elsewhere meanwhile
 }
 
 // ---- routing (hash based, works on GitHub Pages)
@@ -72,17 +73,23 @@ function go(hash: string) {
   else location.hash = hash;
 }
 
+// Pages load data asynchronously; routeSeq lets a slow page notice that a newer one has replaced it.
+let routeSeq = 0;
+
 async function route() {
+  const my = ++routeSeq;
   cleanup?.();
   cleanup = null;
   window.scrollTo(0, 0);
   const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
   const [a, b, c] = path.split("/").filter(Boolean);
   const mode = new URLSearchParams(query || "").get("mode") || "archive";
-  if (a === "stats") return statsPage((b as GameId) || "tango");
+  if (a === "stats") return statsPage(gameById(b)?.id ?? "tango");
   const g = gameById(a);
   if (!g) return homePage();
   try {
+    await loadPuzzles(g.id);
+    if (my !== routeSeq) return;
     if (b === "p" && c) return await playArchive(g, Number(c), mode);
     if (b === "g" && c && g.id === "tango") return await playGenerated(c, mode);
     if (b === "week") return await weekPage(g);
@@ -90,6 +97,7 @@ async function route() {
     if (b === "go" && c) return await openNext(g, c); // replaces itself in history, so Back doesn't land on it again
     return await gamePage(g);
   } catch {
+    if (my !== routeSeq) return;
     shell("Offline", "#/", el("p", { class: "muted center" }, "Couldn't load puzzles. Check your connection and try again."));
   }
 }
@@ -206,8 +214,10 @@ async function playGenerated(key: string, mode: string) {
   if (!e) {
     const m = /^g(\d)-(\d+)$/.exec(key);
     if (!m) return gamePage(g);
+    const my = routeSeq;
     shell("Generating…", backFor(g, mode));
     e = await generateEntry(Number(m[1]), Number(m[2]));
+    if (my !== routeSeq) return;
   }
   play(g, e, mode, "Tango · generated", `${WEEKDAYS[e.puzzle.weekday]} level`, await loadPuzzles("tango"));
 }
@@ -222,6 +232,7 @@ function play(g: GameDef, e: { key: string; puzzle: Puzzle; score: number | null
     mode: mode.startsWith("week") ? "week" : mode,
     backHref: backFor(g, mode),
     difficulty: g.id === "tango" ? difficultyText(e.score, e.puzzle.weekday) : undefined,
+    footer: g.footer?.(),
     next: () => {
       if (mode === "archive") {
         const id = e.key.startsWith("g") ? all[all.length - 1].id : e.puzzle.id - 1;

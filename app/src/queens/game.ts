@@ -38,7 +38,7 @@ export function queensBoard(p: QueensPuzzle, ctx: BoardCtx): Board {
   }
 
   // ---- input: tap cycles, drag marks ✕ on empty cells
-  let down = -1, dragging = false, batch: [number, QCell][] = [];
+  let down = -1, dragging = false, batch: [number, QCell][] = [], lastX = 0, lastY = 0;
   const set = (i: number, v: QCell) => {
     batch.push([i, grid[i]]);
     grid[i] = v;
@@ -50,27 +50,44 @@ export function queensBoard(p: QueensPuzzle, ctx: BoardCtx): Board {
     const i = cellAt(board, n, e.clientX, e.clientY);
     if (i < 0) return;
     board.setPointerCapture(e.pointerId);
-    down = i; dragging = false; batch = [];
+    down = i; dragging = false; batch = []; lastX = e.clientX; lastY = e.clientY;
   });
-  board.addEventListener("pointermove", (e) => {
-    if (down < 0) return;
-    const i = cellAt(board, n, e.clientX, e.clientY);
+  const markAt = (x: number, y: number) => {
+    const i = cellAt(board, n, x, y);
     if (i < 0 || (!dragging && i === down)) return;
     if (!dragging) {
       dragging = true;
       if (grid[down] === Q_EMPTY) set(down, Q_X);
     }
     if (grid[i] === Q_EMPTY) { set(i, Q_X); changed(); }
+  };
+  board.addEventListener("pointermove", (e) => {
+    if (down < 0) return;
+    if (!ctx.active()) { down = -1; return; }
+    const pts = typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e];
+    // walk the segment from the last point so a fast swipe doesn't skip cells
+    const step = board.getBoundingClientRect().width / n / 3;
+    for (const pt of pts) {
+      const dx = pt.clientX - lastX, dy = pt.clientY - lastY, k = Math.max(1, Math.ceil(Math.hypot(dx, dy) / step));
+      for (let t = 1; t <= k; t++) markAt(lastX + (dx * t) / k, lastY + (dy * t) / k);
+      lastX = pt.clientX; lastY = pt.clientY;
+    }
   });
   const up = () => {
     if (down < 0) return;
+    if (!ctx.active()) { down = -1; return; }
     if (!dragging) set(down, ((grid[down] + 1) % 3) as QCell); // empty → ✕ → queen → empty
     if (batch.length) history.push(batch);
     down = -1; batch = [];
     changed();
   };
   board.addEventListener("pointerup", up);
-  board.addEventListener("pointercancel", up);
+  board.addEventListener("pointercancel", () => {   // the browser took the touch: keep ✕s already marked, don't toggle
+    if (down < 0) return;
+    if (batch.length) history.push(batch);
+    down = -1; batch = [];
+    changed();
+  });
 
   function render() {
     grid.forEach((v, i) => {

@@ -2,7 +2,7 @@
 // tap a patch to remove it. A patch takes the colour of its clue; broken patches are striped.
 import { PatchesPuzzle, Rect, Shape, patchesSolve, rectCells, rectProblem } from "./rules";
 import { Board, BoardCtx, cellAt } from "../shell";
-import { el, svg } from "../ui";
+import { el } from "../ui";
 
 export const PATCH_COLORS = ["#ffc992", "#96beff", "#b3dfa0", "#bba3e2", "#ff9d85", "#e6f388", "#a3d2d8", "#dfa0bf", "#f7d774", "#9fd8c4", "#c8b6ff", "#ffb3c7"];
 
@@ -12,11 +12,28 @@ const MESSAGES = {
   area: "This patch has the wrong number of cells.",
 };
 
-function shapeIcon(shape: Shape): SVGElement | null {
-  if (shape === "any") return null;
-  const [w, h] = shape === "square" ? [62, 62] : shape === "wide" ? [80, 50] : [50, 80];
-  return svg("svg", { viewBox: "0 0 100 100", class: "p-shape", "aria-hidden": "true" },
-    svg("rect", { x: (100 - w) / 2, y: (100 - h) / 2, width: w, height: h, rx: 8 }));
+/** Clue colours: a fixed pastel palette, then evenly spread hues for big puzzles with many clues. */
+export const patchColor = (k: number) => (k < PATCH_COLORS.length ? PATCH_COLORS[k] : `hsl(${Math.round((k * 137.5) % 360)} 75% 78%)`);
+
+export const SHAPE_NAMES: Record<Shape, string> = {
+  any: "any rectangle",
+  square: "square",
+  wide: "wider than tall",
+  tall: "taller than wide",
+};
+
+/** A clue tile shaped like the patch it asks for: circle = any, square, wide or tall rectangle. */
+export function clueTile(shape: Shape, area: number | null, color: string, cls = ""): HTMLElement {
+  const label = area !== null ? String(area) : shape === "any" ? "?" : "";
+  return el("div", { class: `p-tile ${shape} ${cls}`.trim(), style: `--pc:${color}` }, el("span", {}, label));
+}
+
+/** Legend shown under the board. */
+export function patchesLegend(): HTMLElement {
+  const item = (shape: Shape, text: string) => el("span", { class: "p-legend-item" }, clueTile(shape, null, "#e4e4e4", "mini"), text);
+  return el("div", { class: "p-legend", "aria-label": "Clue shapes" },
+    item("any", "any shape"), item("square", "square"), item("wide", "wide"), item("tall", "tall"),
+    el("span", { class: "p-legend-note" }, "The number is the patch's size in cells."));
 }
 
 export function patchesBoard(p: PatchesPuzzle, ctx: BoardCtx): Board {
@@ -37,10 +54,10 @@ export function patchesBoard(p: PatchesPuzzle, ctx: BoardCtx): Board {
   const preview = el("div", { class: "p-rect preview hidden" });
   board.append(rectLayer, preview);
   p.clues.forEach(([r, c, shape, area], k) => {
-    // LinkedIn shows the shape only when the size isn't given; a plain clue without size shows "?"
-    const label = area !== null ? String(area) : shape === "any" ? "?" : "";
-    board.append(el("div", { class: `p-clue ${shape}`, style: `left:${(c / n) * 100}%;top:${(r / n) * 100}%;width:${100 / n}%;height:${100 / n}%;--pc:${PATCH_COLORS[k % PATCH_COLORS.length]}` },
-      shapeIcon(shape) ?? "", el("span", {}, label)));
+    const clue = el("div", { class: "p-clue", style: `left:${(c / n) * 100}%;top:${(r / n) * 100}%;width:${100 / n}%;height:${100 / n}%`,
+      "aria-label": `Clue: ${SHAPE_NAMES[shape]}${area !== null ? `, ${area} cells` : ""}` },
+      clueTile(shape, area, patchColor(k)));
+    board.append(clue);
   });
 
   const place = (x: Rect, node: HTMLElement) => {
@@ -60,7 +77,7 @@ export function patchesBoard(p: PatchesPuzzle, ctx: BoardCtx): Board {
     rectLayer.replaceChildren(...rects.map((x) => {
       const k = clueOf(x), bad = rectProblem(p, x) !== null;
       const multi = p.clues.filter(([r, c]) => r >= x.r && r < x.r + x.h && c >= x.c && c < x.c + x.w).length !== 1;
-      const node = el("div", { class: "p-rect" + (bad ? " err" : ""), style: `--pc:${multi ? "var(--p-neutral)" : PATCH_COLORS[k % PATCH_COLORS.length]}` });
+      const node = el("div", { class: "p-rect" + (bad ? " err" : ""), style: `--pc:${multi ? "var(--p-neutral)" : patchColor(k)}` });
       place(x, node);
       return node;
     }));
@@ -106,6 +123,7 @@ export function patchesBoard(p: PatchesPuzzle, ctx: BoardCtx): Board {
   const up = () => {
     if (start < 0) return;
     preview.classList.add("hidden");
+    if (!ctx.active()) { start = cur = -1; return; }
     const x = rectFrom(start, cur);
     history.push(rects.slice());
     const tapped = start === cur ? rects.find((y) => overlaps(y, x)) : undefined;
